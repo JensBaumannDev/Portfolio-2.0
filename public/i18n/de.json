@@ -245,6 +245,21 @@
         "docker": "Komplett mit Docker"
       }
     },
+    "jobtrail": {
+      "type": "Bewerbungstracker",
+      "role": "Frontend und Backend, allein entwickelt",
+      "stack": "Angular · Django REST · PostgreSQL · Docker",
+      "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche gebaut habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
+      "role_fact": "Frontend und Backend, allein entwickelt",
+      "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
+      "focus": "Jeder Gast-Login legt einen eigenen Benutzer mit Beispieldaten an, der nach drei Stunden automatisch gelöscht wird. So sieht niemand die Daten anderer, und die Datenbank läuft nicht mit Demo-Daten voll. Logins sind pro IP begrenzt, die Zahl gleichzeitiger Gäste auch. Das Backend habe ich testgetrieben geschrieben, mit rund 500 Tests, und jede größere Entscheidung mit ihrem Grund festgehalten.",
+      "features": {
+        "guest_demo": "Gast-Demo mit eigenen Beispieldaten",
+        "overview": "Übersicht mit Antwortquote und Terminen",
+        "pdf": "PDF-Export mit Live-Vorschau",
+        "pwa": "Installierbar als PWA"
+      }
+    },
     "videoflix": {
       "type": "Video-Streaming-Backend",
       "role": "Das ganze Backend, allein entwickelt",

@@ -19,6 +19,7 @@ Die Website ist eine Angular-Single-Page-Application mit deutscher und englische
 ### Fullstack
 
 - [SnipAtlas](https://jensbaumann.com/projects/snipatlas): Nachschlagewerk für Webentwicklung mit Befehlen, Grundlagen, Anleitungen, Fehlermeldungen und Glossar, dazu Login mit E-Mail-Bestätigung, Favoriten und Fortschritt. Angular mit Server-Side Rendering, Django REST, PostgreSQL, Docker
+- [Jobtrail](https://jensbaumann.com/projects/jobtrail): Bewerbungstracker mit Übersicht über Antwortquote und Termine, Notizen, Merkliste und PDF-Export, als PWA installierbar, dazu eine Gast-Demo mit eigenen Beispieldaten. Angular, Django REST, PostgreSQL, Docker
 
 ### Backend
 
