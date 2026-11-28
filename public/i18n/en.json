@@ -245,6 +245,21 @@
         "docker": "Fully in Docker"
       }
     },
+    "jobtrail": {
+      "type": "Job application tracker",
+      "role": "Frontend and backend, developed on my own",
+      "stack": "Angular · Django REST · PostgreSQL · Docker",
+      "summary": "Jobtrail is the job application tracker I built for my own job search and use myself. Applications, appointments, notes and companies I'm interested in are all in one place. An overview shows the response rate, upcoming appointments and where I should follow up, and everything can be exported as a PDF. Without an account you can try the app as a guest with sample data.",
+      "role_fact": "Frontend and backend, developed on my own",
+      "implementation": "The frontend is Angular with signals. It calculates figures, filters and sorting right in the browser, so everything updates instantly while typing. The app can be installed as a PWA. The backend is Django REST Framework with PostgreSQL. Everything runs in Docker, online on my own server behind nginx with HTTPS.",
+      "focus": "Every guest login creates its own user with sample data, which is deleted automatically after three hours. That way nobody sees anyone else's data, and the demo doesn't fill up the database. Logins are limited per IP, and so is the number of guests at the same time. I wrote the backend test-driven, with about 500 tests, and wrote down every larger decision with its reason.",
+      "features": {
+        "guest_demo": "Guest demo with its own sample data",
+        "overview": "Overview with response rate and appointments",
+        "pdf": "PDF export with live preview",
+        "pwa": "Installable as a PWA"
+      }
+    },
     "videoflix": {
       "type": "Video streaming backend",
       "role": "The whole backend, developed on my own",
