@@ -1,5 +1,6 @@
 @use 'src/styles/abstracts' as *;
 
-.home > * {
-  margin-top: $section-gap;
+:host {
+  @include flex(column, nowrap, flex-start, stretch);
+  gap: $section-seam;
 }

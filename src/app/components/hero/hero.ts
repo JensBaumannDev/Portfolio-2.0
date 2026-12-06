@@ -12,6 +12,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MotionService } from '../../services/motion.service';
+import { SectionScrollService } from '../../services/section-scroll.service';
 
 const EASE = 'cubic-bezier(0.22, 0.8, 0.2, 1)';
 let introShown = false;
@@ -26,6 +27,7 @@ let introShown = false;
 })
 export class Hero {
   private readonly motion = inject(MotionService);
+  protected readonly sections = inject(SectionScrollService);
   protected readonly step = signal(0);
   private readonly big = viewChild.required<ElementRef<HTMLElement>>('big');
   private readonly small = viewChild.required<ElementRef<HTMLElement>>('small');

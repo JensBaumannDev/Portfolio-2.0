@@ -19,10 +19,6 @@ body {
   @include focus-ring;
 }
 
-.wrap {
-  @include wrap;
-}
-
 ::view-transition-group(site-nav),
 ::view-transition-old(site-nav),
 ::view-transition-new(site-nav) {

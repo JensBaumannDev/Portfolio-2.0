@@ -1,27 +1,25 @@
-<section class="duo" [attr.aria-label]="'home.duo.label' | translate">
-  <article class="lcard">
-    <div class="txt">
-      <h2>{{ 'home.duo.career_title' | translate }}</h2>
-      <p>{{ 'home.duo.career_text' | translate }}</p>
-      <div class="btns">
-        <a class="b b-blue" routerLink="/documents/cv">{{ 'home.duo.cv' | translate }}</a>
-        <a class="b b-dark" routerLink="/about">{{ 'home.duo.more' | translate }}</a>
-      </div>
+<section class="tiles" [attr.aria-label]="'home.duo.label' | translate">
+  <article class="tile career">
+    <p class="kicker">{{ 'home.duo.career_kicker' | translate }}</p>
+    <h2>{{ 'home.duo.career_title' | translate }}</h2>
+    <p class="text">{{ 'home.duo.career_text' | translate }}</p>
+    <div class="btns">
+      <a class="b b-blue" routerLink="/documents/cv">{{ 'home.duo.cv' | translate }}</a>
+      <a class="b b-dark" routerLink="/about">{{ 'home.duo.more' | translate }}</a>
     </div>
-    <img class="side" ngSrc="/img/about/jens-card-thinking.webp" width="367" height="532" alt="" />
+    <img class="person" ngSrc="/img/about/jens-card-thinking.webp" width="367" height="532" alt="" />
   </article>
-  <article class="lcard">
-    <div class="txt">
-      <h2>{{ 'home.duo.cert_title' | translate }}</h2>
-      <p>{{ 'home.duo.cert_text' | translate }}</p>
-      <div class="btns">
-        <a class="b b-dark" routerLink="/documents/certificates">{{
-          'home.duo.certificates' | translate
-        }}</a>
-      </div>
+  <article class="tile cert">
+    <p class="kicker">{{ 'home.duo.cert_kicker' | translate }}</p>
+    <h2>{{ 'home.duo.cert_title' | translate }}</h2>
+    <p class="text">{{ 'home.duo.cert_text' | translate }}</p>
+    <div class="btns">
+      <a class="b b-blue" routerLink="/documents/certificates">{{
+        'home.duo.certificates' | translate
+      }}</a>
     </div>
     <img
-      class="side"
+      class="person"
       ngSrc="/img/about/jens-card-certificate.webp"
       width="1029"
       height="1269"

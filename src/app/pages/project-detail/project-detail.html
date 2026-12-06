@@ -60,56 +60,54 @@
       </nav>
     </app-page-hero>
 
-    <div class="wrap">
-      <section class="pj-sum" [attr.aria-labelledby]="'pj-about-' + p.slug">
-        <h2 class="vh" [id]="'pj-about-' + p.slug">
-          {{ 'work.labels.about' | translate: { name: p.name } }}
-        </h2>
-        <p class="pj-lead">{{ 'work.' + p.slug + '.summary' | translate }}</p>
-        <dl class="pj-facts">
-          @for (fact of p.facts; track fact) {
-            <div>
-              <dt>{{ 'work.labels.' + fact | translate }}</dt>
-              <dd>
-                {{ 'work.' + p.slug + '.' + (fact === 'role' ? 'role_fact' : fact) | translate }}
-              </dd>
-            </div>
-          }
-        </dl>
+    <section class="pj-sum" [attr.aria-labelledby]="'pj-about-' + p.slug">
+      <h2 class="vh" [id]="'pj-about-' + p.slug">
+        {{ 'work.labels.about' | translate: { name: p.name } }}
+      </h2>
+      <p class="pj-lead">{{ 'work.' + p.slug + '.summary' | translate }}</p>
+      <dl class="pj-facts">
+        @for (fact of p.facts; track fact) {
+          <div>
+            <dt>{{ 'work.labels.' + fact | translate }}</dt>
+            <dd>
+              {{ 'work.' + p.slug + '.' + (fact === 'role' ? 'role_fact' : fact) | translate }}
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+    <div class="pj-grid">
+      <section class="pj-card blue">
+        <h2>{{ 'work.labels.implementation' | translate }}</h2>
+        <p>{{ 'work.' + p.slug + '.implementation' | translate }}</p>
       </section>
-      <div class="pj-grid">
-        <section class="pj-card">
-          <h2>{{ 'work.labels.implementation' | translate }}</h2>
-          <p>{{ 'work.' + p.slug + '.implementation' | translate }}</p>
-        </section>
-        <section class="pj-card">
-          <h2>{{ 'work.labels.focus' | translate }}</h2>
-          <p>{{ 'work.' + p.slug + '.focus' | translate }}</p>
-        </section>
-        <section class="pj-card">
-          <h2>{{ 'work.labels.technologies' | translate }}</h2>
-          <ul class="pj-tech">
-            @for (technology of p.technologies; track technology) {
-              <li>
-                <img
-                  [ngSrc]="icons[technology].src"
-                  [width]="icons[technology].width"
-                  [height]="icons[technology].height"
-                  alt=""
-                />{{ technology }}
-              </li>
-            }
-          </ul>
-        </section>
-        <section class="pj-card">
-          <h2>{{ 'work.labels.features' | translate }}</h2>
-          <ul class="pj-feat">
-            @for (feature of p.features; track feature) {
-              <li>{{ 'work.' + p.slug + '.features.' + feature | translate }}</li>
-            }
-          </ul>
-        </section>
-      </div>
+      <section class="pj-card lilac">
+        <h2>{{ 'work.labels.focus' | translate }}</h2>
+        <p>{{ 'work.' + p.slug + '.focus' | translate }}</p>
+      </section>
+      <section class="pj-card mint">
+        <h2>{{ 'work.labels.technologies' | translate }}</h2>
+        <ul class="pj-tech">
+          @for (technology of p.technologies; track technology) {
+            <li>
+              <img
+                [ngSrc]="icons[technology].src"
+                [width]="icons[technology].width"
+                [height]="icons[technology].height"
+                alt=""
+              />{{ technology }}
+            </li>
+          }
+        </ul>
+      </section>
+      <section class="pj-card rose">
+        <h2>{{ 'work.labels.features' | translate }}</h2>
+        <ul class="pj-feat">
+          @for (feature of p.features; track feature) {
+            <li>{{ 'work.' + p.slug + '.features.' + feature | translate }}</li>
+          }
+        </ul>
+      </section>
     </div>
   </section>
 }

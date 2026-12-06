@@ -1,8 +1,13 @@
 @use 'src/styles/abstracts' as *;
 
 :host {
-  display: block;
-  padding-bottom: $page-padding-bottom;
+  @include flex(column, nowrap, flex-start, stretch);
+  gap: $section-seam;
+}
+
+.band {
+  @include band;
+  @include band-tint;
 }
 
 .legal {

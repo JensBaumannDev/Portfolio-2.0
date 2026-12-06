@@ -1,8 +1,8 @@
 @use 'src/styles/abstracts' as *;
 
 :host {
-  display: block;
-  padding-bottom: $page-padding-bottom;
+  @include flex(column, nowrap, flex-start, stretch);
+  gap: $section-seam;
 }
 
 .actions {
@@ -11,13 +11,18 @@
 }
 
 .document {
+  @include band;
+  @include band-tint;
+}
+
+app-pdf-preview {
   max-width: $content-width;
-  margin-top: clamp(#{rem(56)}, 7vw, #{rem(110)});
+  margin-inline: auto;
 }
 
 .intro {
   max-width: rem(760);
-  margin: 0 auto clamp(#{rem(32)}, 4vw, #{rem(56)});
+  margin: 0 auto $heading-gap;
   text-align: center;
 
   h2 {

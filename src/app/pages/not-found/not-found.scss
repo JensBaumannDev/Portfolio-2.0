@@ -1,7 +1,8 @@
 @use 'src/styles/abstracts' as *;
 
 :host {
-  display: block;
+  @include flex(column, nowrap, flex-start, stretch);
+  flex: 1;
 }
 
 .actions {

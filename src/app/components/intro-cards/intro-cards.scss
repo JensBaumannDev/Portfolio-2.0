@@ -4,73 +4,77 @@
   display: block;
 }
 
-.duo {
+.tiles {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: rem(18);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $section-seam;
+  padding: 0 $section-seam;
 }
 
-.lcard {
+.tile {
+  @include flex(column, nowrap, flex-start, center);
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
+  isolation: isolate;
   overflow: clip;
-  min-height: rem(190);
+  min-height: rem(640);
+  padding: clamp(#{rem(40)}, 4vw, #{rem(60)}) clamp(#{rem(20)}, 3vw, #{rem(48)}) 0;
   border-radius: $radius-surface;
-  background: $color-surface;
+  color: $color-ink;
+  text-align: center;
 }
 
-.txt {
-  @include flex(column, nowrap, flex-start, stretch);
-  padding: rem(30) rem(36);
+.career {
+  @include tile-glow($color-tint-blue);
+}
 
-  .btns {
-    margin-top: auto;
-  }
+.cert {
+  @include tile-glow($color-tint-lilac);
+}
+
+.kicker {
+  @include kicker;
+  color: $color-tint-label;
 }
 
 h2 {
-  font-size: clamp(#{rem(26)}, 2.2vw, #{rem(32)});
-  font-weight: $font-weight-semibold;
-  letter-spacing: -0.03em;
+  margin-top: rem(8);
+  font-size: clamp(#{rem(40)}, 4vw, #{rem(60)});
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
-p {
-  max-width: 46ch;
-  margin: rem(6) 0 rem(18);
-  font-size: rem(17);
+.text {
+  max-width: 32ch;
+  margin: rem(12) auto rem(24);
+  font-size: clamp(#{rem(18)}, 1.4vw, #{rem(21)});
+  line-height: 1.35;
   color: $color-text;
 }
 
-.side {
-  align-self: end;
+.btns {
+  justify-content: center;
+}
+
+.person {
+  display: block;
   width: auto;
-  height: 100%;
-  max-height: rem(220);
-  margin-right: clamp(#{rem(16)}, 3vw, #{rem(48)});
+  height: rem(340);
+  margin: auto auto 0;
+  padding-top: rem(24);
 }
 
 /* #region RESPONSIVE */
-@include below-tablet {
-  .duo {
-    grid-template-columns: 1fr;
-  }
-}
-
 @include phone {
-  .lcard {
+  .tiles {
     grid-template-columns: 1fr;
   }
 
-  .txt {
-    padding: rem(24) rem(22);
+  .tile {
+    min-height: rem(540);
   }
 
-  .side {
-    justify-self: center;
-    max-height: rem(200);
-    margin-right: 0;
+  .btns {
+    @include stack-buttons;
   }
 }
 /* #endregion */

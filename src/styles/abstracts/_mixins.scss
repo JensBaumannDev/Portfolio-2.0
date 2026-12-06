@@ -58,7 +58,157 @@
   color: inherit;
 
   span {
+    font-weight: vars.$font-weight-medium;
     color: vars.$color-subtle;
+  }
+}
+
+@mixin band {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: vars.$section-space vars.$band-inline;
+}
+
+@mixin band-tint {
+  background: vars.$color-tint;
+  color: vars.$color-ink;
+
+  h2 span {
+    color: vars.$color-tint-heading;
+  }
+}
+
+@mixin band-stage {
+  background: vars.$color-stage;
+  color: vars.$color-on-dark;
+}
+
+@mixin stage-glow($y: 72%) {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: vars.$z-index-backdrop;
+    background:
+      radial-gradient(ellipse 45% 60% at 50% $y, vars.$color-glow, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, fn.fade(vars.$color-white, 0.06), transparent 70%);
+  }
+}
+
+@mixin tile-glow($tint) {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 85%, vars.$color-glow-strong, transparent 70%),
+    $tint;
+}
+
+@mixin kicker {
+  font-size: fn.rem(17);
+  font-weight: vars.$font-weight-semibold;
+  color: vars.$color-label;
+}
+
+@mixin stack-buttons {
+  flex-direction: column;
+  width: min(#{fn.rem(320)}, 100%);
+  margin-inline: auto;
+
+  .b {
+    width: 100%;
+  }
+}
+
+@mixin lead {
+  max-width: fn.rem(860);
+  margin: 0 auto;
+  font-size: clamp(#{fn.rem(22)}, 2.2vw, #{fn.rem(32)});
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+@mixin fact-columns {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  max-width: fn.rem(1160);
+  margin: clamp(#{fn.rem(48)}, 5vw, #{fn.rem(72)}) auto 0;
+  text-align: center;
+
+  div {
+    padding: fn.rem(4) clamp(#{fn.rem(16)}, 2.6vw, #{fn.rem(40)});
+    border-left: 1px solid vars.$color-tint-line;
+
+    &:first-child {
+      border-left: 0;
+    }
+  }
+
+  dt {
+    @include kicker;
+    color: vars.$color-tint-label;
+  }
+
+  dd {
+    margin-top: fn.rem(6);
+    font-size: clamp(#{fn.rem(22)}, 2vw, #{fn.rem(30)});
+    font-weight: vars.$font-weight-semibold;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  @include phone {
+    grid-auto-flow: row;
+
+    div,
+    div:first-child {
+      padding: fn.rem(20) 0;
+      border-top: 1px solid vars.$color-tint-line;
+      border-left: 0;
+    }
+
+    div:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+@mixin text-tile {
+  padding: clamp(#{fn.rem(40)}, 4vw, #{fn.rem(64)}) clamp(#{fn.rem(24)}, 4vw, #{fn.rem(64)});
+  border-radius: vars.$radius-surface;
+  color: vars.$color-ink;
+
+  > * {
+    max-width: 60ch;
+  }
+
+  h2 {
+    font-size: clamp(#{fn.rem(36)}, 3.6vw, #{fn.rem(52)});
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  h3 {
+    font-size: clamp(#{fn.rem(21)}, 1.6vw, #{fn.rem(24)});
+    font-weight: vars.$font-weight-semibold;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: clamp(#{fn.rem(18)}, 1.4vw, #{fn.rem(21)});
+    line-height: 1.45;
+    color: vars.$color-text;
+  }
+}
+
+@mixin tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: vars.$section-seam;
+  padding: 0 vars.$section-seam;
+
+  @include below-tablet {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -72,19 +222,6 @@
   font-size: vars.$font-size-page;
   letter-spacing: -0.05em;
   line-height: 1;
-}
-
-@mixin card-label {
-  margin-bottom: fn.rem(16);
-  font-size: fn.rem(17);
-  font-weight: vars.$font-weight-semibold;
-  color: vars.$color-label;
-}
-
-@mixin surface-card {
-  padding: clamp(#{fn.rem(24)}, 2.6vw, #{fn.rem(36)});
-  border-radius: vars.$radius-surface;
-  background: vars.$color-surface;
 }
 
 @mixin stage {
@@ -102,11 +239,11 @@
 
 @mixin legal-text {
   max-width: fn.rem(760);
-  margin: clamp(#{fn.rem(48)}, 6vw, #{fn.rem(88)}) auto 0;
+  margin: 0 auto;
 
   section {
     padding: clamp(#{fn.rem(24)}, 3vw, #{fn.rem(36)}) 0;
-    border-top: 1px solid vars.$color-line;
+    border-top: 1px solid vars.$color-tint-line;
   }
 
   section:first-child {
@@ -143,13 +280,13 @@
   }
 
   a {
-    color: vars.$color-blue;
+    color: vars.$color-blue-active;
     text-decoration: underline;
     text-underline-offset: fn.rem(3);
     overflow-wrap: anywhere;
 
     &:hover {
-      color: vars.$color-blue-active;
+      color: vars.$color-ink;
     }
   }
 }

@@ -1,8 +1,8 @@
 @use 'src/styles/abstracts' as *;
 
 :host {
-  display: block;
-  padding-bottom: $page-padding-bottom;
+  @include flex(column, nowrap, flex-start, stretch);
+  gap: $section-seam;
 }
 
 .photo {
@@ -11,29 +11,18 @@
 }
 
 .msg {
-  margin-top: clamp(#{rem(48)}, 6vw, #{rem(88)});
+  @include band;
+  @include band-tint;
 }
 
 .intro {
-  max-width: rem(760);
-  margin: 0 auto clamp(#{rem(40)}, 5vw, #{rem(64)});
-  font-size: clamp(#{rem(20)}, 1.9vw, #{rem(26)});
-  letter-spacing: -0.02em;
-  line-height: 1.45;
+  @include lead;
   text-align: center;
-}
-
-.card {
-  @include flex(row, nowrap, center, stretch);
-  max-width: $content-width;
-  margin: 0 auto;
-  padding: clamp(#{rem(28)}, 4vw, #{rem(56)}) clamp(#{rem(20)}, 4vw, #{rem(64)});
-  border-radius: $radius-surface;
-  background: $color-surface;
 }
 
 .body {
   width: min(#{rem(600)}, 100%);
+  margin: $heading-gap auto 0;
 }
 
 form {
@@ -152,7 +141,7 @@ form .b {
 
   p {
     margin-bottom: rem(24);
-    font-size: rem(18);
+    font-size: clamp(#{rem(18)}, 1.4vw, #{rem(21)});
     color: $color-text;
   }
 
