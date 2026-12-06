@@ -4,30 +4,38 @@
   display: block;
 }
 
-h2 {
-  @include heading-section;
-  margin-bottom: clamp(#{rem(28)}, 4vw, #{rem(48)});
-}
-
-.sk-panel {
+.tech {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: rem(18);
+  margin-top: rem(28);
 }
 
-.sk-group {
-  @include surface-card;
+.col {
+  padding: 0 clamp(#{rem(20)}, 2.6vw, #{rem(40)});
+  border-left: 1px solid $color-line-on-dark;
+
+  &:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
 }
 
-.sk-group h3 {
-  @include card-label;
-  margin-bottom: rem(20);
+h4 {
+  margin-bottom: rem(28);
+  font-size: clamp(#{rem(30)}, 2.8vw, #{rem(40)});
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: rem(18) rem(16);
+  gap: rem(20) rem(16);
 }
 
 li {
@@ -41,25 +49,45 @@ li {
 
 img {
   flex: none;
-  width: rem(28);
-  height: rem(28);
+  width: rem(30);
+  height: rem(30);
   object-fit: contain;
+  transition: transform 0.4s $ease;
+
+  &.inv {
+    filter: brightness(0) invert(1);
+  }
 }
 
 /* #region RESPONSIVE */
-@include below-tablet {
-  .sk-panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (hover: hover) {
+  li:hover img {
+    transform: scale(1.15);
   }
 }
 
-@include phone {
-  ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@include below-tablet {
+  .tech {
+    grid-template-columns: 1fr;
+  }
+
+  .col,
+  .col:first-child,
+  .col:last-child {
+    padding: rem(28) 0;
+    border-top: 1px solid $color-line-on-dark;
+    border-left: 0;
+  }
+
+  .col:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition: none;
   }
 }
 /* #endregion */

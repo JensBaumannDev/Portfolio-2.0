@@ -6,7 +6,6 @@ export interface ShowcaseProject {
   readonly slug: string;
   readonly name: string;
   readonly category: ShowcaseProjectCategory;
-  readonly railImage: string;
   readonly browserImage: string;
   readonly imageWidth: number;
   readonly imageHeight: number;
@@ -23,7 +22,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'snipatlas',
     name: 'SnipAtlas',
     category: 'fullstack',
-    railImage: '/img/projects/rail/snipatlas.webp',
     browserImage: '/img/projects/browser/snipatlas.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -38,7 +36,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'jobtrail',
     name: 'Jobtrail',
     category: 'fullstack',
-    railImage: '/img/projects/rail/jobtrail.webp',
     browserImage: '/img/projects/browser/jobtrail.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -53,7 +50,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'videoflix',
     name: 'Videoflix',
     category: 'backend',
-    railImage: '/img/projects/rail/videoflix.webp',
     browserImage: '/img/projects/browser/videoflix.webp',
     imageWidth: 1440,
     imageHeight: 900,
@@ -68,7 +64,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'dabubble',
     name: 'DABubble',
     category: 'frontend',
-    railImage: '/img/projects/rail/dabubble.webp',
     browserImage: '/img/projects/browser/dabubble.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -83,7 +78,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'join',
     name: 'Join',
     category: 'frontend',
-    railImage: '/img/projects/rail/join.webp',
     browserImage: '/img/projects/browser/join.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -98,7 +92,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'coderr',
     name: 'Coderr',
     category: 'backend',
-    railImage: '/img/projects/rail/coderr.webp',
     browserImage: '/img/projects/browser/coderr.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -113,7 +106,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'kanmind',
     name: 'KanMind',
     category: 'backend',
-    railImage: '/img/projects/rail/kanmind.webp',
     browserImage: '/img/projects/browser/kanmind.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -128,7 +120,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'el-pollo-loco',
     name: 'El Pollo Loco',
     category: 'frontend',
-    railImage: '/img/projects/rail/el-pollo-loco.webp',
     browserImage: '/img/projects/browser/el-pollo-loco.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -143,7 +134,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'pokedex',
     name: 'Pokédex',
     category: 'frontend',
-    railImage: '/img/projects/rail/pokedex.webp',
     browserImage: '/img/projects/browser/pokedex.webp',
     imageWidth: 1540,
     imageHeight: 1000,
@@ -155,3 +145,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     demo: 'https://pokedex.jensbaumann.com',
   },
 ];
+
+export const projectsBySlug = (slugs: readonly string[]): ShowcaseProject[] =>
+  slugs.flatMap((slug) => SHOWCASE_PROJECTS.filter((project) => project.slug === slug));

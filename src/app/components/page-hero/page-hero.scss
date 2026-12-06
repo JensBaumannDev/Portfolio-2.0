@@ -68,3 +68,22 @@ h1 {
     padding-bottom: $page-padding-bottom;
   }
 }
+
+:host(.fill) {
+  @include flex(column, nowrap, flex-start, stretch);
+  flex: 1;
+
+  .page-hero {
+    @include flex(column, nowrap, flex-start, stretch);
+    flex: 1;
+  }
+
+  .top {
+    margin-bottom: auto;
+  }
+
+  .page-hero::after {
+    content: '';
+    margin-top: auto;
+  }
+}

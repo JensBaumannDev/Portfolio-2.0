@@ -9,6 +9,7 @@ import { SeoService } from '../../services/seo.service';
   imports: [PageHero, RouterLink, TranslatePipe],
   template: `
     <app-page-hero
+      fill
       [label]="'notfound.code' | translate"
       [title]="'notfound.title' | translate"
       [sub]="'notfound.text' | translate"

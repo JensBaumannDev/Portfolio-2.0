@@ -6,14 +6,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { faBrandGithub, faBrandLinkedin } from '@ng-icons/font-awesome/brands';
 import { lucideGlobe } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MALT_ICON, SOCIAL_LINKS } from '../../constants/site.constants';
 import { AppLanguage, LanguageService } from '../../services/language.service';
-import { MotionService } from '../../services/motion.service';
+import { SectionScrollService } from '../../services/section-scroll.service';
 
 interface NavLink {
   readonly section: string;
@@ -22,7 +21,7 @@ interface NavLink {
 
 @Component({
   selector: 'app-navigation',
-  imports: [NgIcon, RouterLink, TranslatePipe],
+  imports: [NgIcon, TranslatePipe],
   providers: [provideIcons({ faBrandGithub, faBrandLinkedin, lucideGlobe, maltIcon: MALT_ICON })],
   host: {
     '(document:keydown.escape)': 'menuOpen.set(false)',
@@ -33,8 +32,7 @@ interface NavLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navigation {
-  private readonly motion = inject(MotionService);
-  private readonly router = inject(Router);
+  private readonly sections = inject(SectionScrollService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly language = inject(LanguageService);
   protected readonly menuOpen = signal(false);
@@ -60,26 +58,7 @@ export class Navigation {
   }
 
   protected goTo(event: MouseEvent, section: string | null): void {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
     this.menuOpen.set(false);
-    const onHome = this.router.url.split(/[?#]/)[0] === '/';
-    if (!onHome) {
-      void this.router
-        .navigate(['/'], section ? { fragment: section } : {})
-        .then(() => requestAnimationFrame(() => this.scrollTo(section)));
-      return;
-    }
-    window.history.replaceState(window.history.state, '', section ? '/#' + section : '/');
-    this.scrollTo(section);
-  }
-
-  private scrollTo(section: string | null): void {
-    const behavior = this.motion.scrollBehavior();
-    if (!section) {
-      window.scrollTo({ top: 0, behavior });
-      return;
-    }
-    document.getElementById(section)?.scrollIntoView({ behavior, block: 'start' });
+    this.sections.goTo(event, section);
   }
 }

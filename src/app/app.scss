@@ -25,6 +25,7 @@
 }
 
 .main-content {
+  @include flex(column, nowrap, flex-start, stretch);
   flex-grow: 1;
 
   &:focus-visible {

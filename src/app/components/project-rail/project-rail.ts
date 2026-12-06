@@ -12,8 +12,10 @@ import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
-import { SHOWCASE_PROJECTS } from '../../constants/showcase-projects.constants';
+import { projectsBySlug } from '../../constants/showcase-projects.constants';
 import { MotionService } from '../../services/motion.service';
+
+const RAIL_SLUGS = ['videoflix', 'join', 'dabubble', 'coderr', 'kanmind', 'el-pollo-loco', 'pokedex'];
 
 @Component({
   selector: 'app-project-rail',
@@ -22,19 +24,18 @@ import { MotionService } from '../../services/motion.service';
   templateUrl: './project-rail.html',
   styleUrl: './project-rail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:resize)': 'sync()' },
 })
 export class ProjectRail {
   private readonly motion = inject(MotionService);
   private readonly router = inject(Router);
   private readonly rail = viewChild.required<ElementRef<HTMLElement>>('rail');
-  private framePending = false;
-  private pointer = { x: 0, y: 0 };
 
-  protected readonly projects = SHOWCASE_PROJECTS;
+  protected readonly projects = projectsBySlug(RAIL_SLUGS);
+  protected readonly pages = signal<number[]>([0]);
   protected readonly active = signal(0);
   protected readonly atStart = signal(true);
   protected readonly atEnd = signal(false);
-  protected readonly lit = signal(false);
 
   constructor() {
     afterNextRender(() => this.sync());
@@ -42,10 +43,16 @@ export class ProjectRail {
 
   protected sync(): void {
     const rail = this.rail().nativeElement;
+    const step = this.step();
+    const perView = Math.max(1, Math.round(rail.clientWidth / step));
+    const count = Math.max(1, this.projects.length - perView + 1);
     const atEnd = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
+    if (this.pages().length !== count) {
+      this.pages.set(Array.from({ length: count }, (_, index) => index));
+    }
     this.atStart.set(rail.scrollLeft < 4);
     this.atEnd.set(atEnd);
-    this.active.set(atEnd ? this.projects.length - 1 : Math.round(rail.scrollLeft / this.step()));
+    this.active.set(atEnd ? count - 1 : Math.min(count - 1, Math.round(rail.scrollLeft / step)));
   }
 
   protected move(direction: number): void {
@@ -76,22 +83,11 @@ export class ProjectRail {
   }
 
   protected onPointerMove(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse') return;
-    this.pointer = { x: event.clientX, y: event.clientY };
-    this.lit.set(true);
-    if (this.framePending) return;
-    this.framePending = true;
-    requestAnimationFrame(() => this.paintSheen());
-  }
-
-  private paintSheen(): void {
-    this.framePending = false;
-    for (const card of Array.from(this.rail().nativeElement.children)) {
-      if (!(card instanceof HTMLElement)) continue;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${this.pointer.x - bounds.left}px`);
-      card.style.setProperty('--my', `${this.pointer.y - bounds.top}px`);
-    }
+    if (event.pointerType !== 'mouse' || !(event.currentTarget instanceof HTMLElement)) return;
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--my', `${event.clientY - bounds.top}px`);
   }
 
   private step(): number {

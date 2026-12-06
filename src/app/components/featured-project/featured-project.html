@@ -1,0 +1,34 @@
+@let p = project();
+@let key = 'work.' + p.slug;
+<section class="feature" [attr.aria-labelledby]="'feature-' + p.slug">
+  <p class="kicker">{{ 'work.labels.' + p.category | translate }} · {{ key + '.kind' | translate }}</p>
+  <h2 [id]="'feature-' + p.slug">{{ p.name }}</h2>
+  <p class="lead">
+    <b>{{ key + '.lead_strong' | translate }}</b> {{ key + '.lead' | translate }}
+  </p>
+  <div class="btns">
+    <a
+      class="b b-blue"
+      [routerLink]="['/projects', p.slug]"
+      [attr.aria-label]="('home.rail.details' | translate) + ': ' + p.name"
+      >{{ 'home.rail.details' | translate }}</a
+    >
+    <a
+      class="b b-dark"
+      [href]="p.demo"
+      target="_blank"
+      rel="noopener"
+      [attr.aria-label]="('home.rail.live' | translate) + ': ' + p.name"
+      >{{ 'home.rail.live' | translate }}</a
+    >
+  </div>
+  <img
+    class="shot"
+    [ngSrc]="p.browserImage"
+    [width]="p.imageWidth"
+    [height]="p.imageHeight"
+    sizes="(max-width: 900px) 100vw, (max-width: 1820px) 60vw, 45vw"
+    [alt]="'work.labels.browser_alt' | translate: { name: p.name }"
+  />
+  <p class="meta">{{ key + '.role' | translate }} · {{ key + '.stack' | translate }}</p>
+</section>

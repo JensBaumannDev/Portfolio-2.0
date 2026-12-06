@@ -134,33 +134,36 @@
       "profile_alt": "Profile picture of Jens Baumann"
     },
     "rail": {
-      "label": "Projects",
       "keys": "Projects, use the arrow keys to browse",
       "prev": "Previous project",
       "next": "Next project",
       "dot": "Project {{index}}",
       "details": "Details",
-      "live": "View live"
+      "live": "View live",
+      "title": "More projects,",
+      "title_2": "frontend and backend"
     },
     "duo": {
       "label": "About me",
       "career_title": "From hobby to career",
-      "career_text": "I created my first websites as a teenager. Designed in Photoshop, cut into pieces and put back together with HTML. Professionally, things went in a different direction for a while. Now I'm finally doing what I've always enjoyed most.",
+      "career_text": "I created my first websites as a teenager. Now I'm finally doing what I've always enjoyed most.",
       "cv": "CV",
       "more": "Learn more",
-      "cert_title": "Certified training",
-      "cert_text": "My training as a Fullstack Developer: I've completed the frontend module, and on the backend I work with Python and Django.",
-      "certificates": "View certificates"
+      "cert_title": "With certificate",
+      "cert_text": "I've completed the frontend module, and on the backend I work with Python and Django.",
+      "certificates": "View certificates",
+      "career_kicker": "About me",
+      "cert_kicker": "Further training"
     },
     "story": {
-      "title": "Personal skills",
-      "title_2": "that matter more than ever",
+      "title": "My skills,",
+      "title_2": "personal and technical",
       "in_code": "In code",
       "structure": {
         "skill": "Setting priorities",
         "then_label": "As a department manager",
         "then": "Every day I planned who does what and when and what takes priority, while still selling myself.",
-        "now": "On Join I set up the project and folder structure. We divided the tasks together: I led the conversation and listened to who wanted to take on what. I also reviewed every pull request and only merged it once everything was right.",
+        "now": "On Join I set up the project and folder structure, divided the tasks together with the team and reviewed every pull request before merging it.",
         "cta": "View Join"
       },
       "debugging": {
@@ -174,12 +177,13 @@
         "skill": "Understanding users",
         "then_label": "In customer advice",
         "then": "Customers often come in with a fixed idea. Only the right questions make it clear what they really want and, above all, need.",
-        "now": "Before I implement a feature, I ask myself whether it helps the user. That's why I dropped several ideas for this portfolio that looked nice but wouldn't have helped visitors."
-      }
+        "now": "Before I implement a feature, I ask myself whether it helps the user. For SnipAtlas I asked what beginners are really looking for and put commands to copy and error messages with solutions at the centre.",
+        "cta": "View SnipAtlas"
+      },
+      "personal": "Personal skills",
+      "technical": "Technical skills"
     },
     "skills": {
-      "title": "Technical skills",
-      "title_2": "I work with",
       "frontend": "Frontend",
       "backend": "Backend",
       "tools": "Tools & more"
@@ -196,7 +200,7 @@
     },
     "contact": {
       "title": "Let's talk",
-      "text": "I'm looking for a permanent position as a Fullstack Developer and can start right away, ideally in or around Emden or remote. If you think I could be a good fit for your team, just write to me. I usually reply within a day.",
+      "text": "I'm looking for a permanent position as a Fullstack Developer and can start right away, ideally in or around Emden or remote. I usually reply within a day.",
       "mail": "Send an email",
       "form": "Contact form",
       "label": "Contact"
@@ -243,7 +247,10 @@
         "ssr": "Server-side rendering",
         "progress": "Favorites and progress",
         "docker": "Fully in Docker"
-      }
+      },
+      "kind": "Reference guide",
+      "lead_strong": "For everyone starting out in web development.",
+      "lead": "Commands to copy, basics, guides and error messages with solutions."
     },
     "jobtrail": {
       "type": "Job application tracker",
@@ -258,7 +265,10 @@
         "overview": "Overview with response rate and appointments",
         "pdf": "PDF export with live preview",
         "pwa": "Installable as a PWA"
-      }
+      },
+      "kind": "Job application tracker",
+      "lead_strong": "Made for my own job search.",
+      "lead": "Applications, appointments and notes in one place, with response rate and reminders to follow up."
     },
     "videoflix": {
       "type": "Video streaming backend",
@@ -273,7 +283,9 @@
         "streaming": "HLS streaming (480p/720p/1080p)",
         "background_jobs": "Background jobs with Redis",
         "docker": "Fully Dockerised"
-      }
+      },
+      "kind": "Video streaming",
+      "teaser": "Streaming backend that automatically converts every video into three quality levels."
     },
     "dabubble": {
       "type": "Real-time chat app",
@@ -289,7 +301,9 @@
         "authentication": "Authentication",
         "updates": "Real-time updates",
         "responsive": "Responsive design"
-      }
+      },
+      "kind": "Team project",
+      "teaser": "Team chat with channels, direct messages and threads in real time."
     },
     "join": {
       "type": "Kanban board built as a team",
@@ -306,7 +320,9 @@
         "updates": "Real-time updates",
         "drag_drop": "Drag and drop",
         "responsive": "Responsive design"
-      }
+      },
+      "kind": "Team project",
+      "teaser": "Kanban board made in a team of four, with me as project lead."
     },
     "coderr": {
       "type": "REST API for a marketplace",
@@ -320,7 +336,9 @@
         "authentication": "Token authentication",
         "crud": "CRUD API",
         "database": "Database models"
-      }
+      },
+      "kind": "REST API",
+      "teaser": "Marketplace backend for profiles, offers, orders and reviews."
     },
     "kanmind": {
       "type": "REST API for project management",
@@ -334,7 +352,9 @@
         "authentication": "Token authentication",
         "crud": "CRUD API",
         "database": "Database models"
-      }
+      },
+      "kind": "REST API",
+      "teaser": "Backend for Kanban boards with tasks, comments and reviews."
     },
     "el-pollo-loco": {
       "type": "Jump-and-run in JavaScript",
@@ -349,7 +369,9 @@
         "oop": "Object-oriented programming",
         "game_loop": "Custom game loop",
         "collision": "Collision detection"
-      }
+      },
+      "kind": "Game",
+      "teaser": "Jump-and-run written in plain JavaScript."
     },
     "pokedex": {
       "type": "Pokémon encyclopedia with live data",
@@ -365,7 +387,9 @@
         "search": "Search",
         "localization": "Multiple languages",
         "responsive": "Responsive design"
-      }
+      },
+      "kind": "Encyclopedia",
+      "teaser": "Pokémon encyclopedia with live data."
     }
   },
   "about": {
@@ -390,6 +414,7 @@
       }
     },
     "career_title": "My background",
+    "career_intro": "Before I started programming, I spent a long time in retail and customer support. I worked with customers every day.",
     "work_title": "How I work",
     "work": {
       "intro": "As a department manager, I planned every day who does what and when and what takes priority. That's how I plan my projects today:",

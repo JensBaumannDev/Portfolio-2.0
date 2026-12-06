@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -22,6 +29,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   `,
   styleUrl: './page-hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.fill]': 'fill()' },
 })
 export class PageHero {
   private readonly router = inject(Router);
@@ -32,6 +40,7 @@ export class PageHero {
   readonly separatedSub = input(false);
   readonly backFragment = input<string>();
   readonly historyBack = input(false);
+  readonly fill = input(false, { transform: booleanAttribute });
   protected readonly backUrl = computed(() =>
     this.router.serializeUrl(this.router.createUrlTree(['/'], { fragment: this.backFragment() })),
   );

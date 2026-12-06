@@ -1,27 +1,24 @@
-<section aria-labelledby="story-title">
+<section class="skills" aria-labelledby="story-title">
   <h2 id="story-title">
     {{ 'home.story.title' | translate }}<br /><span>{{ 'home.story.title_2' | translate }}</span>
   </h2>
-  <ol>
+  <h3 class="part">{{ 'home.story.personal' | translate }}</h3>
+  <ol class="rows">
     @for (row of rows; track row.key) {
-      <li class="st-row">
-        <h3 class="st-skill">{{ 'home.story.' + row.key + '.skill' | translate }}</h3>
-        <div>
-          <p class="st-k">{{ 'home.story.' + row.key + '.then_label' | translate }}</p>
-          <p class="st-s">{{ 'home.story.' + row.key + '.then' | translate }}</p>
-        </div>
-        <div>
-          <p class="st-k">{{ 'home.story.in_code' | translate }}</p>
-          <p class="st-s">{{ 'home.story.' + row.key + '.now' | translate }}</p>
-          @if (row.project; as project) {
-            <div class="btns">
-              <a class="b b-dark" [routerLink]="['/projects', project]">{{
-                'home.story.' + row.key + '.cta' | translate
-              }}</a>
-            </div>
-          }
+      <li class="row">
+        <h4>{{ 'home.story.' + row.key + '.skill' | translate }}</h4>
+        <p class="label">{{ 'home.story.' + row.key + '.then_label' | translate }}</p>
+        <p class="text">{{ 'home.story.' + row.key + '.then' | translate }}</p>
+        <p class="label">{{ 'home.story.in_code' | translate }}</p>
+        <p class="text">{{ 'home.story.' + row.key + '.now' | translate }}</p>
+        <div class="btns">
+          <a class="b b-dark" [routerLink]="['/projects', row.project]">{{
+            'home.story.' + row.key + '.cta' | translate
+          }}</a>
         </div>
       </li>
     }
   </ol>
+  <h3 class="part divided" id="tech-title">{{ 'home.story.technical' | translate }}</h3>
+  <app-skills />
 </section>

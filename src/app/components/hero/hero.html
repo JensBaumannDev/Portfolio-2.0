@@ -14,7 +14,7 @@
       <span class="stack">Angular · TypeScript · Python · Django</span>
     </p>
     <div class="btns">
-      <a class="b b-blue" routerLink="/" fragment="projects">{{
+      <a class="b b-blue" href="/#projects" (click)="sections.goTo($event, 'projects')">{{
         'home.hero.cta_projects' | translate
       }}</a>
       <a class="b b-dark" routerLink="/documents/cv">{{ 'home.hero.cta_cv' | translate }}</a>

@@ -7,9 +7,6 @@
 .stage {
   @include flex(column, nowrap, flex-start, center);
   gap: clamp(#{rem(20)}, 3vw, #{rem(32)});
-  padding: clamp(#{rem(20)}, 5vw, #{rem(64)});
-  border-radius: $radius-surface;
-  background: $color-surface;
 }
 
 button {
@@ -30,7 +27,7 @@ button {
 }
 
 .track {
-  display: flex;
+  @include flex(row, nowrap, flex-start, stretch);
   flex: 1;
   min-width: 0;
   height: 100%;

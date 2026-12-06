@@ -4,60 +4,95 @@
   display: block;
 }
 
+.skills {
+  @include band;
+  @include band-stage;
+}
+
 h2 {
   @include heading-section;
-  margin-bottom: clamp(#{rem(28)}, 4vw, #{rem(56)});
 }
 
-.st-row {
+.part {
+  margin-top: $heading-gap;
+  font-size: rem(17);
+  font-weight: $font-weight-semibold;
+  letter-spacing: normal;
+  color: $color-on-dark-muted;
+}
+
+.divided {
+  padding-top: $heading-gap;
+  border-top: 1px solid $color-line-on-dark;
+}
+
+.rows {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(#{rem(24)}, 4vw, #{rem(72)});
-  padding: clamp(#{rem(24)}, 3vw, #{rem(40)}) 0;
-  border-top: 1px solid $color-line;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: rem(28);
 }
 
-.st-skill {
-  font-size: clamp(#{rem(30)}, 3vw, #{rem(44)});
+.row {
+  @include flex(column, nowrap, flex-start, stretch);
+  padding: 0 clamp(#{rem(20)}, 2.6vw, #{rem(40)});
+  border-left: 1px solid $color-line-on-dark;
+
+  &:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+}
+
+h4 {
+  margin-bottom: rem(28);
+  font-size: clamp(#{rem(32)}, 3vw, #{rem(40)});
+  font-weight: $font-weight-bold;
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
 
-.st-k {
-  margin-bottom: rem(8);
+.label {
+  margin-bottom: rem(6);
   font-weight: $font-weight-semibold;
-  color: $color-label;
+  color: $color-on-dark-muted;
 }
 
-.st-s {
-  max-width: 40ch;
-  margin-bottom: rem(16);
-  font-size: clamp(#{rem(18)}, 1.5vw, #{rem(21)});
-  line-height: 1.45;
+.text {
+  margin-bottom: rem(24);
+  font-size: rem(18);
+  line-height: 1.5;
+}
+
+.row .btns {
+  margin-top: auto;
 }
 
 /* #region RESPONSIVE */
 @include below-tablet {
-  .st-row {
-    grid-template-columns: 1fr 1fr;
+  .rows {
+    grid-template-columns: 1fr;
   }
 
-  .st-skill {
-    grid-column: 1 / -1;
+  .row,
+  .row:first-child,
+  .row:last-child {
+    padding: rem(32) 0;
+    border-top: 1px solid $color-line-on-dark;
+    border-left: 0;
+  }
+
+  .row:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
 @include phone {
-  .st-row {
-    grid-template-columns: 1fr;
-    gap: rem(18);
-  }
-
-  .st-s {
-    margin-bottom: rem(12);
-  }
-
-  .b {
+  .row .b {
     width: 100%;
   }
 }

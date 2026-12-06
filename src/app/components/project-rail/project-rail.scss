@@ -4,21 +4,59 @@
   display: block;
 }
 
-.sec {
-  padding-top: clamp(#{rem(28)}, 4vw, #{rem(40)});
+.more {
+  @include band;
+  @include band-tint;
+  padding-inline: 0;
+}
+
+.more-head {
+  @include flex(row, nowrap, space-between, flex-end);
+  gap: rem(24);
+  margin-bottom: $heading-gap;
+  padding-inline: $band-inline;
+}
+
+h2 {
+  @include heading-section;
+}
+
+.arrows {
+  @include flex(row, nowrap, flex-start, center);
+  gap: rem(10);
+}
+
+.arrow {
+  @include flex(row, nowrap, center, center);
+  width: rem(46);
+  height: rem(46);
+  padding: 0;
+  border-radius: $radius-button;
+  background: $color-white;
+  color: $color-ink;
+  font-size: rem(18);
+  transition: background-color 0.15s ease-out;
+
+  &:hover {
+    background: $color-line;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
 }
 
 .rail {
   --per: 1;
-  --gap: #{rem(18)};
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
-  gap: var(--gap);
+  grid-auto-columns: calc((100% - (var(--per) - 1) * #{$section-seam}) / var(--per));
+  gap: $section-seam;
   overflow-x: auto;
+  padding-inline: $band-inline;
+  scroll-padding-inline: $band-inline;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: $gutter;
-  padding: rem(8) $gutter rem(4);
   scrollbar-width: none;
 
   &::-webkit-scrollbar {
@@ -31,17 +69,18 @@
   }
 }
 
-.pcard {
+.slide {
+  --bloom: #{$color-glow};
+  @include flex(column, nowrap, flex-start, center);
   position: relative;
   isolation: isolate;
   overflow: clip;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: rem(380);
+  min-height: rem(600);
+  padding: clamp(#{rem(40)}, 4vw, #{rem(60)}) clamp(#{rem(20)}, 3vw, #{rem(48)}) 0;
   border-radius: $radius-surface;
-  background: $color-card;
-  color: $color-white;
-  box-shadow: inset 0 0 0 1px fade($color-white, 0.06);
+  background: $color-stage;
+  color: $color-on-dark;
+  text-align: center;
   scroll-snap-align: start;
   cursor: pointer;
 
@@ -51,43 +90,22 @@
     inset: 0;
     z-index: $z-index-backdrop;
     background:
-      linear-gradient(
-        fade($color-black, 0.88) 0%,
-        fade($color-black, 0.6) 28%,
-        fade($color-black, 0.1) 55%,
-        fade($color-black, 0.1) 60%,
-        fade($color-black, 0.88) 100%
-      ),
-      fade($color-black, 0.1);
+      radial-gradient(ellipse 120% 80% at 50% 50%, var(--bloom), transparent 70%),
+      radial-gradient(ellipse 90% 40% at 50% 100%, fade($color-white, 0.06), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s $ease;
   }
 }
 
-.pc-img {
-  position: absolute;
-  inset: 0;
-  z-index: $z-index-image;
-  transition: transform 0.7s $ease;
-
-  img {
-    object-fit: cover;
-    object-position: center top;
-  }
-}
-
-.pcard:has(:focus-visible) .pc-img {
-  transform: scale(1.05);
-}
-
-.pc-sheen {
+.sheen {
   position: absolute;
   inset: 0;
   z-index: $z-index-sheen;
   padding: 1px;
   border-radius: inherit;
   background: radial-gradient(
-    #{rem(180)} circle at var(--mx, -999px) var(--my, -999px),
-    fade($color-white, 0.85),
-    fade($color-white, 0.15) 45%,
+    #{rem(220)} circle at var(--mx, -999px) var(--my, -999px),
+    fade($color-white, 0.9),
     transparent 70%
   );
   mask:
@@ -98,79 +116,58 @@
   transition: opacity 0.35s ease-out;
 }
 
-.rail.lit .pc-sheen {
-  opacity: 1;
-}
-
-.pc-top {
-  @include flex(column, nowrap, flex-start, stretch);
-  position: absolute;
-  top: rem(28);
-  right: rem(32);
-  left: rem(32);
-  gap: rem(4);
-}
-
-.pc-kind {
-  font-weight: $font-weight-semibold;
-  color: fade($color-white, 0.75);
+.kicker {
+  @include kicker;
+  color: $color-on-dark-muted;
 }
 
 h3 {
-  font-size: clamp(#{rem(34)}, 3.4vw, #{rem(48)});
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  margin-top: rem(8);
+  font-size: clamp(#{rem(32)}, 3vw, #{rem(40)});
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
-.pcard p {
-  font-size: rem(17);
-  color: fade($color-white, 0.85);
+.text {
+  max-width: 32ch;
+  margin: rem(12) auto rem(24);
+  font-size: clamp(#{rem(18)}, 1.4vw, #{rem(21)});
+  line-height: 1.35;
+  color: $color-on-dark-muted;
 }
 
-.pcard .pc-role {
-  position: absolute;
-  bottom: rem(28);
-  left: rem(32);
-  max-width: calc(100% - #{rem(64)} - #{rem(360)});
-  line-height: 1.4;
-  color: $color-white;
+.btns {
+  justify-content: center;
+}
 
-  b {
-    font-weight: $font-weight-semibold;
+.shot {
+  width: 94%;
+  height: auto;
+  margin: auto auto 0;
+  padding-top: rem(28);
+  transition:
+    transform 0.7s $ease,
+    filter 0.7s $ease;
+}
+
+@mixin slide-active {
+  &::before {
+    opacity: 1;
   }
 
-  span {
-    display: block;
-    margin-top: rem(2);
-    color: fade($color-white, 0.72);
+  .shot {
+    transform: translateY(-16px) scale(1.04);
+    filter: drop-shadow(0 0 32px $color-glow-soft);
   }
 }
 
-.pc-btns {
-  position: absolute;
-  right: rem(28);
-  bottom: rem(28);
-  justify-content: flex-end;
-}
-
-.pcard .b-dark {
-  background: fade($color-dark, 0.92);
-  transition: none;
-}
-
-.pcard:has(:focus-visible) .b-dark {
-  background: $color-white;
-  color: $color-card-hover;
-}
-
-.rail-ui {
-  @include flex(row, nowrap, center, center);
-  gap: rem(16);
-  margin-top: rem(16);
+.slide:focus-within {
+  @include slide-active;
 }
 
 .dots {
   @include flex(row, nowrap, center, center);
+  margin-top: rem(24);
 
   button {
     @include flex(row, nowrap, center, center);
@@ -194,32 +191,8 @@ h3 {
   }
 }
 
-.vh {
-  @include visually-hidden;
-}
-
-.arrow {
-  @include flex(row, nowrap, center, center);
-  width: rem(40);
-  height: rem(40);
-  padding: 0;
-  border-radius: $radius-button;
-  background: $color-surface;
-  color: $color-ink;
-  font-size: rem(20);
-
-  &:hover {
-    background: $color-line;
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
-}
-
 /* #region RESPONSIVE */
-@media (min-width: $bp-rail-two) {
+@media (min-width: $bp-tablet) {
   .rail {
     --per: 2;
   }
@@ -232,79 +205,42 @@ h3 {
 }
 
 @media (hover: hover) {
-  .pcard:hover .pc-img {
-    transform: scale(1.05);
-  }
+  .slide:hover {
+    @include slide-active;
 
-  .pcard:hover .b-dark {
-    background: $color-white;
-    color: $color-card-hover;
+    .sheen {
+      opacity: 1;
+    }
   }
 }
 
 @media (hover: none) {
-  .pc-sheen {
+  .sheen {
     display: none;
   }
 }
 
 @include phone {
-  .pcard {
-    aspect-ratio: auto;
-    height: rem(640);
-
-    &::before {
-      background: linear-gradient(
-        $color-black 0,
-        $color-black #{rem(148)},
-        fade($color-black, 0.05) #{rem(152)},
-        fade($color-black, 0.05) #{rem(388)},
-        $color-black #{rem(392)}
-      );
-    }
+  .more-head {
+    align-items: center;
   }
 
-  .pc-img {
-    inset: rem(150) 0 auto;
-    height: rem(240);
-
-    img {
-      object-position: center;
-    }
+  h2 {
+    font-size: rem(36);
   }
 
-  .pc-top {
-    top: rem(22);
-    right: rem(22);
-    left: rem(22);
-  }
-
-  .pcard .pc-role {
-    right: rem(22);
-    bottom: rem(140);
-    left: rem(22);
-    max-width: none;
-  }
-
-  .pc-btns {
-    right: rem(20);
-    bottom: rem(20);
-    left: rem(20);
-    flex-direction: column;
-  }
-
-  .pcard .b {
-    width: 100%;
+  .btns {
+    @include stack-buttons;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pc-img {
+  .shot {
     transition: none;
   }
 
-  .pcard:hover .pc-img,
-  .pcard:has(:focus-visible) .pc-img {
+  .slide:hover .shot,
+  .slide:focus-within .shot {
     transform: none;
   }
 }

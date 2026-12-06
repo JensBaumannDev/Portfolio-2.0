@@ -134,33 +134,36 @@
       "profile_alt": "Profilbild von Jens Baumann"
     },
     "rail": {
-      "label": "Projekte",
       "keys": "Projekte, mit Pfeiltasten blättern",
       "prev": "Vorheriges Projekt",
       "next": "Nächstes Projekt",
       "dot": "Projekt {{index}}",
       "details": "Details",
-      "live": "Live ansehen"
+      "live": "Live ansehen",
+      "title": "Weitere Projekte,",
+      "title_2": "Frontend und Backend"
     },
     "duo": {
       "label": "Über mich",
       "career_title": "Vom Hobby zum Beruf",
-      "career_text": "Meine ersten Websites habe ich schon als Jugendlicher erstellt. In Photoshop gestaltet, in Stücke geschnitten und mit HTML wieder zusammengesetzt. Beruflich ging es dann erst mal in eine andere Richtung. Jetzt mache ich endlich das, was mir schon immer am meisten Spaß gemacht hat.",
+      "career_text": "Meine ersten Websites habe ich schon als Jugendlicher erstellt. Jetzt mache ich endlich das, was mir schon immer am meisten Spaß gemacht hat.",
       "cv": "Lebenslauf",
       "more": "Mehr erfahren",
-      "cert_title": "Weiterbildung mit Zertifikat",
-      "cert_text": "Meine Weiterbildung zum Fullstack Developer: Das Frontend-Modul habe ich abgeschlossen, im Backend arbeite ich mit Python und Django.",
-      "certificates": "Zertifikate ansehen"
+      "cert_title": "Mit Zertifikat",
+      "cert_text": "Das Frontend-Modul habe ich abgeschlossen, im Backend arbeite ich mit Python und Django.",
+      "certificates": "Zertifikate ansehen",
+      "career_kicker": "Über mich",
+      "cert_kicker": "Weiterbildung"
     },
     "story": {
-      "title": "Persönliche Skills,",
-      "title_2": "die heute mehr zählen denn je",
+      "title": "Meine Skills,",
+      "title_2": "persönlich und technisch",
       "in_code": "Im Code",
       "structure": {
         "skill": "Prioritäten setzen",
         "then_label": "Als Abteilungsleiter",
         "then": "Ich habe jeden Tag geplant, wer wann was macht und was Vorrang hat, und nebenbei selbst verkauft.",
-        "now": "Bei Join habe ich die Projekt- und Ordnerstruktur aufgesetzt. Die Aufgaben haben wir gemeinsam verteilt: Ich habe das Gespräch geleitet und darauf gehört, wer was gern übernehmen möchte. Außerdem habe ich jeden Pull Request gegengelesen und erst gemergt, wenn alles gepasst hat.",
+        "now": "Bei Join habe ich die Projekt- und Ordnerstruktur aufgesetzt, die Aufgaben gemeinsam mit dem Team verteilt und jeden Pull Request gegengelesen, bevor ich ihn gemergt habe.",
         "cta": "Join ansehen"
       },
       "debugging": {
@@ -174,12 +177,13 @@
         "skill": "Nutzer verstehen",
         "then_label": "In der Kundenberatung",
         "then": "Kunden kommen oft mit einer festen Vorstellung. Erst mit den richtigen Fragen wird klar, was sie wirklich wollen und vor allem brauchen.",
-        "now": "Bevor ich ein Feature umsetze, frage ich mich, ob es dem Nutzer etwas bringt. Bei diesem Portfolio habe ich deshalb einige Ideen wieder verworfen, die zwar gut aussahen, Besuchern aber nichts gebracht hätten."
-      }
+        "now": "Bevor ich ein Feature umsetze, frage ich mich, ob es dem Nutzer etwas bringt. Bei SnipAtlas habe ich mich deshalb gefragt, was Einsteiger wirklich suchen, und Befehle zum Kopieren und Fehlermeldungen mit Lösung in den Mittelpunkt gestellt.",
+        "cta": "SnipAtlas ansehen"
+      },
+      "personal": "Persönliche Skills",
+      "technical": "Technische Skills"
     },
     "skills": {
-      "title": "Technische Skills,",
-      "title_2": "mit denen ich arbeite",
       "frontend": "Frontend",
       "backend": "Backend",
       "tools": "Tools & Anderes"
@@ -196,7 +200,7 @@
     },
     "contact": {
       "title": "Lass uns reden",
-      "text": "Ich suche eine Festanstellung als Fullstack Developer und kann sofort anfangen, gern in Emden und Umgebung oder remote. Wenn du denkst, dass ich zu euch passen könnte, schreib mir einfach. Ich melde mich meistens innerhalb eines Tages.",
+      "text": "Ich suche eine Festanstellung als Fullstack Developer und kann sofort anfangen, gern in Emden und Umgebung oder remote. Ich melde mich meistens innerhalb eines Tages.",
       "mail": "E-Mail schreiben",
       "form": "Kontaktformular",
       "label": "Kontakt"
@@ -243,13 +247,16 @@
         "ssr": "Server-Side Rendering",
         "progress": "Favoriten und Fortschritt",
         "docker": "Komplett mit Docker"
-      }
+      },
+      "kind": "Nachschlagewerk",
+      "lead_strong": "Für alle, die mit Webentwicklung anfangen.",
+      "lead": "Befehle zum Kopieren, Grundlagen, Anleitungen und Fehlermeldungen mit Lösung."
     },
     "jobtrail": {
       "type": "Bewerbungstracker",
       "role": "Frontend und Backend, allein entwickelt",
       "stack": "Angular · Django REST · PostgreSQL · Docker",
-      "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche gebaut habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
+      "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche entwickelt habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
       "role_fact": "Frontend und Backend, allein entwickelt",
       "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
       "focus": "Jeder Gast-Login legt einen eigenen Benutzer mit Beispieldaten an, der nach drei Stunden automatisch gelöscht wird. So sieht niemand die Daten anderer, und die Datenbank läuft nicht mit Demo-Daten voll. Logins sind pro IP begrenzt, die Zahl gleichzeitiger Gäste auch. Das Backend habe ich testgetrieben geschrieben, mit rund 500 Tests, und jede größere Entscheidung mit ihrem Grund festgehalten.",
@@ -258,7 +265,10 @@
         "overview": "Übersicht mit Antwortquote und Terminen",
         "pdf": "PDF-Export mit Live-Vorschau",
         "pwa": "Installierbar als PWA"
-      }
+      },
+      "kind": "Bewerbungstracker",
+      "lead_strong": "Entwickelt für meine eigene Jobsuche.",
+      "lead": "Bewerbungen, Termine und Notizen an einem Ort, mit Antwortquote und Erinnerung zum Nachhaken."
     },
     "videoflix": {
       "type": "Video-Streaming-Backend",
@@ -273,7 +283,9 @@
         "streaming": "HLS-Streaming (480p/720p/1080p)",
         "background_jobs": "Hintergrund-Jobs mit Redis",
         "docker": "Komplett mit Docker"
-      }
+      },
+      "kind": "Video-Streaming",
+      "teaser": "Streaming-Backend, das jedes Video automatisch in drei Qualitätsstufen umwandelt."
     },
     "dabubble": {
       "type": "Echtzeit-Chat-Anwendung",
@@ -289,7 +301,9 @@
         "authentication": "Authentifizierung",
         "updates": "Echtzeit-Updates",
         "responsive": "Responsives Design"
-      }
+      },
+      "kind": "Teamprojekt",
+      "teaser": "Chat für Teams mit Channels, Direktnachrichten und Threads in Echtzeit."
     },
     "join": {
       "type": "Kanban-Board im Team",
@@ -306,7 +320,9 @@
         "updates": "Echtzeit-Updates",
         "drag_drop": "Drag & Drop",
         "responsive": "Responsives Design"
-      }
+      },
+      "kind": "Teamprojekt",
+      "teaser": "Kanban-Board im Team aus vier, mit mir in der Projektleitung."
     },
     "coderr": {
       "type": "REST-API für einen Marktplatz",
@@ -320,7 +336,9 @@
         "authentication": "Token-Authentifizierung",
         "crud": "CRUD-API",
         "database": "Datenbankmodelle"
-      }
+      },
+      "kind": "REST-API",
+      "teaser": "Marktplatz-Backend für Profile, Angebote, Bestellungen und Bewertungen."
     },
     "kanmind": {
       "type": "REST-API für Projektmanagement",
@@ -334,7 +352,9 @@
         "authentication": "Token-Authentifizierung",
         "crud": "CRUD-API",
         "database": "Datenbankmodelle"
-      }
+      },
+      "kind": "REST-API",
+      "teaser": "Backend für Kanban-Boards mit Aufgaben, Kommentaren und Reviews."
     },
     "el-pollo-loco": {
       "type": "Jump-and-run in JavaScript",
@@ -349,7 +369,9 @@
         "oop": "Objektorientierte Programmierung",
         "game_loop": "Eigene Game-Loop",
         "collision": "Kollisionserkennung"
-      }
+      },
+      "kind": "Spiel",
+      "teaser": "Jump-and-run, geschrieben in reinem JavaScript."
     },
     "pokedex": {
       "type": "Pokémon-Lexikon mit Live-Daten",
@@ -365,7 +387,9 @@
         "search": "Suche",
         "localization": "Mehrsprachigkeit",
         "responsive": "Responsive Design"
-      }
+      },
+      "kind": "Lexikon",
+      "teaser": "Pokémon-Lexikon mit Live-Daten."
     }
   },
   "about": {
@@ -390,6 +414,7 @@
       }
     },
     "career_title": "Werdegang",
+    "career_intro": "Bevor ich mit dem Programmieren angefangen habe, war ich lange im Handel und im Support. Dort hatte ich jeden Tag mit Kunden zu tun.",
     "work_title": "Wie ich arbeite",
     "work": {
       "intro": "Als Abteilungsleiter habe ich jeden Tag geplant, wer wann was macht und was Vorrang hat. Genauso plane ich heute meine Projekte:",
