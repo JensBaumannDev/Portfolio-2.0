@@ -83,6 +83,16 @@ img {
     padding-top: 0;
     border-top: 0;
   }
+
+  h4 {
+    text-align: center;
+  }
+
+  ul {
+    width: fit-content;
+    margin-inline: auto;
+    column-gap: clamp(#{rem(16)}, 8vw, #{rem(40)});
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
