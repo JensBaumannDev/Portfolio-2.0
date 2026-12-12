@@ -1,0 +1,68 @@
+<dialog
+  #dialog
+  class="viewer"
+  [attr.aria-label]="
+    project() ? ('work.labels.browser_alt' | translate: { name: project()?.name }) : null
+  "
+  (click)="closeOnBackdrop($event)"
+  (keydown)="onKeydown($event)"
+>
+  @if (project(); as p) {
+    <button
+      class="close"
+      type="button"
+      [attr.aria-label]="'nav.close' | translate"
+      (click)="close()"
+    >
+      <ng-icon name="lucideX" aria-hidden="true" />
+    </button>
+    <div class="stage" (click)="closeOnBackdrop($event)">
+      @for (src of [shots()[index()]]; track src) {
+        <img
+          appSwipe
+          [ngSrc]="src"
+          [width]="p.imageWidth"
+          [height]="p.imageHeight"
+          [alt]="'work.labels.browser_alt' | translate: { name: p.name }"
+          (swiped)="step($event)"
+        />
+      }
+    </div>
+    @if (shots().length > 1) {
+      <div class="pager">
+        <button
+          class="arrow"
+          type="button"
+          [attr.aria-label]="'work.labels.shot_prev' | translate: { name: p.name }"
+          (click)="step(-1)"
+        >
+          <ng-icon name="lucideChevronLeft" aria-hidden="true" />
+        </button>
+        <p class="sr-only" aria-live="polite">
+          {{
+            'work.labels.shot_count' | translate: { current: index() + 1, total: shots().length }
+          }}
+        </p>
+        <div class="dots">
+          @for (shot of shots(); track shot; let i = $index) {
+            <button
+              type="button"
+              [class.on]="i === index()"
+              [attr.aria-current]="i === index() ? 'true' : null"
+              [attr.aria-label]="'work.labels.shot_dot' | translate: { index: i + 1 }"
+              (click)="index.set(i)"
+            ></button>
+          }
+        </div>
+        <button
+          class="arrow"
+          type="button"
+          [attr.aria-label]="'work.labels.shot_next' | translate: { name: p.name }"
+          (click)="step(1)"
+        >
+          <ng-icon name="lucideChevronRight" aria-hidden="true" />
+        </button>
+      </div>
+    }
+  }
+</dialog>

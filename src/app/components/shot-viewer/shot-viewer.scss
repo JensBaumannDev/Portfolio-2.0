@@ -1,0 +1,106 @@
+@use 'src/styles/abstracts' as *;
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: rem(72) $gutter $gutter;
+  border: 0;
+  background: transparent;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  &::backdrop {
+    background: fade($color-black, 0.88);
+  }
+}
+
+.stage {
+  @include flex(row, nowrap, center, center);
+  min-height: 0;
+
+  img {
+    width: auto;
+    max-width: min(#{rem(1540)}, 100%);
+    height: auto;
+    max-height: 100%;
+    border-radius: $radius-sm;
+    cursor: default;
+    touch-action: pan-y pinch-zoom;
+    animation: shot-in 0.3s $ease;
+  }
+}
+
+.close {
+  @include flex(row, nowrap, center, center);
+  position: absolute;
+  top: rem(16);
+  right: $gutter;
+  width: rem(44);
+  height: rem(44);
+  padding: 0;
+  border: 0;
+  border-radius: $radius-button;
+  background: $color-dark;
+  color: $color-on-dark;
+  font-size: rem(22);
+  cursor: pointer;
+
+  &:hover {
+    background: $color-dark-hover;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-on-dark);
+  }
+}
+
+.pager {
+  @include flex(row, nowrap, center, center);
+  gap: rem(8);
+  margin-top: rem(16);
+  cursor: default;
+}
+
+.arrow {
+  @include arrow-button;
+}
+
+.arrow,
+.dots button {
+  &:focus-visible {
+    @include focus-ring($color-on-dark);
+  }
+}
+
+.dots {
+  @include flex(row, nowrap, center, center);
+
+  button {
+    @include dot(true);
+  }
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+@keyframes shot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* #region RESPONSIVE */
+@media (prefers-reduced-motion: reduce) {
+  .stage img {
+    animation: none;
+  }
+}
+/* #endregion */

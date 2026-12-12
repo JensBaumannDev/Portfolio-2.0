@@ -9,7 +9,7 @@ import { ContactCta } from '../../components/contact-cta/contact-cta';
 import { SeoService } from '../../services/seo.service';
 import { projectsBySlug } from '../../constants/showcase-projects.constants';
 
-const FEATURED_SLUGS = ['jobtrail', 'snipatlas'];
+const FEATURED_SLUGS = ['snipatlas', 'jobtrail'];
 
 @Component({
   selector: 'app-home',

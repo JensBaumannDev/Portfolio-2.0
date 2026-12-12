@@ -95,27 +95,7 @@ app-page-hero {
   grid-area: dots;
 
   a {
-    @include flex(row, nowrap, center, center);
-    width: rem(24);
-    height: rem(24);
-    border-radius: 50%;
-
-    &::before {
-      content: '';
-      width: rem(10);
-      height: rem(10);
-      border-radius: 50%;
-      background: $color-dot-dark;
-      transition: background-color 0.15s;
-    }
-
-    &:hover::before {
-      background: $color-subtle;
-    }
-
-    &.on::before {
-      background: $color-on-dark;
-    }
+    @include dot(true);
   }
 }
 
@@ -126,58 +106,6 @@ app-page-hero {
 
 .vh {
   @include visually-hidden;
-}
-
-.pj-shot {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  padding: rem(72) $gutter $gutter;
-  border: 0;
-  background: transparent;
-  cursor: zoom-out;
-
-  &[open] {
-    @include flex(row, nowrap, center, center);
-  }
-
-  &::backdrop {
-    background: fade($color-black, 0.88);
-  }
-
-  img {
-    width: auto;
-    max-width: min(#{rem(1540)}, 100%);
-    height: auto;
-    max-height: 100%;
-    border-radius: $radius-sm;
-    cursor: default;
-  }
-}
-
-.pj-close {
-  @include flex(row, nowrap, center, center);
-  position: absolute;
-  top: rem(16);
-  right: $gutter;
-  width: rem(44);
-  height: rem(44);
-  padding: 0;
-  border: 0;
-  border-radius: $radius-button;
-  background: $color-dark;
-  color: $color-on-dark;
-  font-size: rem(22);
-  cursor: pointer;
-
-  &:hover {
-    background: $color-dark-hover;
-  }
-
-  &:focus-visible {
-    @include focus-ring($color-on-dark);
-  }
 }
 
 .pj-sum {

@@ -8,6 +8,10 @@ html {
   scroll-padding-top: calc(#{$nav-height} + #{rem(8)});
   background: $color-white;
   overflow-x: clip;
+
+  &:has(dialog[open]) {
+    overflow: clip;
+  }
 }
 
 body {

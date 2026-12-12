@@ -14,9 +14,10 @@ import {
 import { NgOptimizedImage } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideChevronLeft, lucideChevronRight, lucideX } from '@ng-icons/lucide';
+import { lucideChevronLeft, lucideChevronRight } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PageHero } from '../../components/page-hero/page-hero';
+import { ShotViewer } from '../../components/shot-viewer/shot-viewer';
 import { SHOWCASE_PROJECTS, ShowcaseProject } from '../../constants/showcase-projects.constants';
 import { TECHNOLOGY_ICONS } from '../../constants/technologies.constants';
 import { SeoService } from '../../services/seo.service';
@@ -27,8 +28,8 @@ const MOVERS =
 
 @Component({
   selector: 'app-project-detail',
-  imports: [NgIcon, NgOptimizedImage, PageHero, RouterLink, TranslatePipe],
-  providers: [provideIcons({ lucideChevronLeft, lucideChevronRight, lucideX })],
+  imports: [NgIcon, NgOptimizedImage, PageHero, RouterLink, ShotViewer, TranslatePipe],
+  providers: [provideIcons({ lucideChevronLeft, lucideChevronRight })],
   host: { '(document:keydown)': 'onKeydown($event)' },
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
@@ -51,8 +52,7 @@ export class ProjectDetail {
   protected readonly projects = SHOWCASE_PROJECTS;
   protected readonly icons = TECHNOLOGY_ICONS;
   protected readonly displayed = signal<ShowcaseProject | undefined>(undefined);
-  protected readonly zoomed = signal<ShowcaseProject | undefined>(undefined);
-  private readonly shot = viewChild.required<ElementRef<HTMLDialogElement>>('shot');
+  private readonly viewer = viewChild.required(ShotViewer);
   protected direction = 0;
 
   constructor() {
@@ -69,16 +69,7 @@ export class ProjectDetail {
 
   protected openShot(project: ShowcaseProject): void {
     if (performance.now() - this.swipedAt < 500) return;
-    this.zoomed.set(project);
-    this.shot().nativeElement.showModal();
-  }
-
-  protected closeShot(): void {
-    this.shot().nativeElement.close();
-  }
-
-  protected closeOnBackdrop(event: MouseEvent): void {
-    if (event.target === event.currentTarget) this.closeShot();
+    this.viewer().open(project);
   }
 
   protected onSwipeStart(event: PointerEvent): void {
@@ -98,7 +89,7 @@ export class ProjectDetail {
   }
 
   protected onKeydown(event: KeyboardEvent): void {
-    if (this.shot().nativeElement.open) return;
+    if (this.viewer().isOpen) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target instanceof Element && event.target.closest('input, textarea, select')) return;
     const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;

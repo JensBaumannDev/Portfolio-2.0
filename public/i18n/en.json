@@ -232,12 +232,14 @@
       "go_to": "Go to {{name}}",
       "browser_alt": "{{name}} in a browser",
       "seo_title": "{{name}} · Jens Baumann",
-      "enlarge": "Enlarge screenshot of {{name}}"
+      "enlarge": "Enlarge screenshot of {{name}}",
+      "shot_prev": "Previous screenshot of {{name}}",
+      "shot_next": "Next screenshot of {{name}}",
+      "shot_count": "Screenshot {{current}} of {{total}}",
+      "shot_dot": "Show screenshot {{index}}"
     },
     "snipatlas": {
       "type": "Web development reference",
-      "role": "Frontend and backend, developed on my own",
-      "stack": "Angular · Django REST · PostgreSQL · Docker",
       "summary": "SnipAtlas is a reference for anyone starting out in web development. It has commands to copy, basics with examples, guides for whole projects, common error messages with cause and fix, and a glossary. With an account you can save favorites and track your progress in the guides. I wrote the frontend and the backend on my own.",
       "role_fact": "Frontend and backend, developed on my own",
       "implementation": "The frontend is Angular with signals and server-side rendering, so every page has its own address and can be found by search engines. The backend is Django REST Framework with PostgreSQL. I manage the content in the Django admin, and the API delivers it to the frontend. Everything runs in Docker, online on my own server behind nginx with HTTPS.",
@@ -254,8 +256,6 @@
     },
     "jobtrail": {
       "type": "Job application tracker",
-      "role": "Frontend and backend, developed on my own",
-      "stack": "Angular · Django REST · PostgreSQL · Docker",
       "summary": "Jobtrail is the job application tracker I built for my own job search and use myself. Applications, appointments, notes and companies I'm interested in are all in one place. An overview shows the response rate, upcoming appointments and where I should follow up, and everything can be exported as a PDF. Without an account you can try the app as a guest with sample data.",
       "role_fact": "Frontend and backend, developed on my own",
       "implementation": "The frontend is Angular with signals. It calculates figures, filters and sorting right in the browser, so everything updates instantly while typing. The app can be installed as a PWA. The backend is Django REST Framework with PostgreSQL. Everything runs in Docker, online on my own server behind nginx with HTTPS.",
@@ -272,8 +272,6 @@
     },
     "videoflix": {
       "type": "Video streaming backend",
-      "role": "The whole backend, developed on my own",
-      "stack": "Django REST · PostgreSQL · Redis · FFmpeg",
       "summary": "Videoflix is a small video streaming platform, and I wrote its backend. It handles sign-up, email activation, login and password reset. When you upload a video, it automatically creates a thumbnail and converts the video into three quality levels: 480p, 720p and 1080p.",
       "role_fact": "Backend, built on my own",
       "implementation": "Written in Python with Django and Django REST Framework. Everything runs in Docker, with PostgreSQL as the database and Redis. After an upload, the tasks go into a queue via Django RQ and are processed in the background. That way the heavy conversion doesn't block the server: FFmpeg creates the thumbnail and converts the video into HLS streams. The video list is cached in Redis so it loads faster.",
@@ -289,8 +287,6 @@
     },
     "dabubble": {
       "type": "Real-time chat app",
-      "role": "Layout, chat and threads",
-      "stack": "Team of two · Angular · Supabase",
       "summary": "DABubble is a chat app for teams, with channels, direct messages and threads. New messages show up instantly without reloading the page. There were two of us. My part was the layout, the logic for chat and threads, and the notifications.",
       "role_fact": "Layout, chat and thread logic, notifications",
       "team": "2 people",
@@ -307,8 +303,6 @@
     },
     "join": {
       "type": "Kanban board built as a team",
-      "role": "Project lead, dashboard, drag and drop",
-      "stack": "Team of four · Angular · Supabase",
       "summary": "Join is a Kanban board: you create tasks, assign them within the team and drag them across the columns. There were four of us, and I led the project.",
       "role_fact": "Project lead, dashboard, drag and drop",
       "team": "4 people",
@@ -326,8 +320,6 @@
     },
     "coderr": {
       "type": "REST API for a marketplace",
-      "role": "The entire backend, on my own",
-      "stack": "Django REST · Token login · Permissions",
       "summary": "Coderr is a marketplace where providers offer digital services and customers can book them. I wrote the backend: it manages profiles, offers, orders and reviews and makes everything available through a REST API.",
       "role_fact": "Backend, built on my own",
       "implementation": "Python with Django and Django REST Framework. I split the project into several apps: sign-in and profiles, offers, orders, reviews and statistics. The data is stored locally in SQLite.",
@@ -342,8 +334,6 @@
     },
     "kanmind": {
       "type": "REST API for project management",
-      "role": "The entire backend, on my own",
-      "stack": "Python · Django REST",
       "summary": "KanMind lets teams organise their tasks on Kanban boards. I developed the backend for it: boards, tasks, assignments, comments and reviews.",
       "role_fact": "Backend, built on my own",
       "implementation": "Python with Django and Django REST Framework, split into two apps: one for registration and login, one for everything around the board, meaning boards, tasks, comments and permissions. The data is stored locally in SQLite.",
@@ -358,8 +348,6 @@
     },
     "el-pollo-loco": {
       "type": "Jump-and-run in JavaScript",
-      "role": "Built on my own in three weeks",
-      "stack": "JavaScript · HTML · CSS",
       "summary": "In El Pollo Loco, the main character collects coins and salsa bottles to beat the final boss. I developed the game on my own in three weeks.",
       "role_fact": "Built on my own",
       "duration": "3 weeks",
@@ -375,8 +363,6 @@
     },
     "pokedex": {
       "type": "Pokémon encyclopedia with live data",
-      "role": "Built on my own in two weeks",
-      "stack": "JavaScript · Vite",
       "summary": "A Pokémon encyclopedia that loads its data live from the PokéAPI. You can search for Pokémon and look at stats, evolutions and moves. I developed it on my own in two weeks.",
       "role_fact": "Built on my own",
       "duration": "2 weeks",

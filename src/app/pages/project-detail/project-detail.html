@@ -112,28 +112,4 @@
   </section>
 }
 
-<dialog
-  #shot
-  class="pj-shot"
-  [attr.aria-label]="
-    zoomed() ? ('work.labels.browser_alt' | translate: { name: zoomed()?.name }) : null
-  "
-  (click)="closeOnBackdrop($event)"
->
-  @if (zoomed(); as z) {
-    <button
-      class="pj-close"
-      type="button"
-      [attr.aria-label]="'nav.close' | translate"
-      (click)="closeShot()"
-    >
-      <ng-icon name="lucideX" aria-hidden="true" />
-    </button>
-    <img
-      [ngSrc]="z.browserImage"
-      [width]="z.imageWidth"
-      [height]="z.imageHeight"
-      [alt]="'work.labels.browser_alt' | translate: { name: z.name }"
-    />
-  }
-</dialog>
+<app-shot-viewer />

@@ -232,12 +232,14 @@
       "go_to": "Zu {{name}}",
       "browser_alt": "{{name}} im Browser",
       "seo_title": "{{name}} · Jens Baumann",
-      "enlarge": "Screenshot von {{name}} vergrößern"
+      "enlarge": "Screenshot von {{name}} vergrößern",
+      "shot_prev": "Vorheriger Screenshot von {{name}}",
+      "shot_next": "Nächster Screenshot von {{name}}",
+      "shot_count": "Screenshot {{current}} von {{total}}",
+      "shot_dot": "Screenshot {{index}} anzeigen"
     },
     "snipatlas": {
       "type": "Nachschlagewerk für Webentwicklung",
-      "role": "Frontend und Backend, allein entwickelt",
-      "stack": "Angular · Django REST · PostgreSQL · Docker",
       "summary": "SnipAtlas ist ein Nachschlagewerk für alle, die mit Webentwicklung anfangen. Es gibt Befehle zum Kopieren, Grundlagen mit Beispielen, Anleitungen für ganze Projekte, häufige Fehlermeldungen mit Ursache und Lösung und ein Glossar. Mit einem Konto kann man Favoriten speichern und seinen Fortschritt in den Anleitungen verfolgen. Frontend und Backend habe ich allein geschrieben.",
       "role_fact": "Frontend und Backend, allein entwickelt",
       "implementation": "Das Frontend ist Angular mit Signals und Server-Side Rendering, damit jede Seite eine eigene Adresse hat und von Suchmaschinen gefunden wird. Das Backend ist Django REST Framework mit PostgreSQL. Die Inhalte pflege ich im Django-Admin, die API liefert sie ans Frontend. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
@@ -254,8 +256,6 @@
     },
     "jobtrail": {
       "type": "Bewerbungstracker",
-      "role": "Frontend und Backend, allein entwickelt",
-      "stack": "Angular · Django REST · PostgreSQL · Docker",
       "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche entwickelt habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
       "role_fact": "Frontend und Backend, allein entwickelt",
       "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
@@ -272,8 +272,6 @@
     },
     "videoflix": {
       "type": "Video-Streaming-Backend",
-      "role": "Das ganze Backend, allein entwickelt",
-      "stack": "Django REST · PostgreSQL · Redis · FFmpeg",
       "summary": "Videoflix ist eine kleine Video-Streaming-Plattform, für die ich das Backend geschrieben habe. Es kümmert sich um Registrierung, Aktivierung per E-Mail, Login und Passwort-Reset. Lädt man ein Video hoch, erstellt es automatisch ein Vorschaubild und wandelt das Video in drei Qualitätsstufen um: 480p, 720p und 1080p.",
       "role_fact": "Backend, allein entwickelt",
       "implementation": "Geschrieben in Python mit Django und Django REST Framework. Alles läuft in Docker, mit PostgreSQL als Datenbank und Redis. Nach einem Upload landen die Aufgaben über Django RQ in einer Warteschlange und werden im Hintergrund abgearbeitet. So blockiert die aufwendige Umwandlung nicht den Server: FFmpeg erstellt das Vorschaubild und wandelt das Video in HLS-Streams um. Die Videoliste wird in Redis zwischengespeichert, damit sie schneller lädt.",
@@ -289,8 +287,6 @@
     },
     "dabubble": {
       "type": "Echtzeit-Chat-Anwendung",
-      "role": "Layout, Chat und Threads",
-      "stack": "Team aus zwei · Angular · Supabase",
       "summary": "DABubble ist ein Chat für Teams, mit Channels, Direktnachrichten und Threads. Neue Nachrichten erscheinen sofort, ohne dass man die Seite neu laden muss. Wir waren zu zweit. Mein Teil waren das Layout, die Logik für Chat und Threads und die Benachrichtigungen.",
       "role_fact": "Layout, Chat- und Thread-Logik, Benachrichtigungen",
       "team": "2 Personen",
@@ -307,8 +303,6 @@
     },
     "join": {
       "type": "Kanban-Board im Team",
-      "role": "Projektleitung, Dashboard, Drag-and-drop",
-      "stack": "Team aus vier · Angular · Supabase",
       "summary": "Join ist ein Kanban-Board: Man legt Aufgaben an, verteilt sie im Team und schiebt sie per Drag-and-drop durch die Spalten. Wir waren zu viert, und ich hatte die Projektleitung.",
       "role_fact": "Projektleitung, Dashboard, Drag-and-drop",
       "team": "4 Personen",
@@ -326,8 +320,6 @@
     },
     "coderr": {
       "type": "REST-API für einen Marktplatz",
-      "role": "Komplettes Backend, allein",
-      "stack": "Django REST · Token-Login · Berechtigungen",
       "summary": "Coderr ist ein Marktplatz, auf dem Anbieter ihre digitalen Dienstleistungen anbieten und Kunden sie buchen können. Ich habe das Backend dafür geschrieben: Es verwaltet Profile, Angebote, Bestellungen und Bewertungen und stellt alles über eine REST-API bereit.",
       "role_fact": "Backend, allein entwickelt",
       "implementation": "Python mit Django und Django REST Framework. Ich habe das Projekt in mehrere Apps aufgeteilt: Anmeldung und Profile, Angebote, Bestellungen, Bewertungen und Statistiken. Die Daten liegen lokal in SQLite.",
@@ -342,8 +334,6 @@
     },
     "kanmind": {
       "type": "REST-API für Projektmanagement",
-      "role": "Komplettes Backend, allein",
-      "stack": "Python · Django REST",
       "summary": "Mit KanMind organisieren Teams ihre Aufgaben auf Kanban-Boards. Ich habe das Backend dafür entwickelt: Boards, Aufgaben, Zuweisungen, Kommentare und Reviews.",
       "role_fact": "Backend, allein entwickelt",
       "implementation": "Python mit Django und Django REST Framework, aufgeteilt in zwei Apps: eine für Registrierung und Login, eine für alles rund ums Board, also Boards, Aufgaben, Kommentare und Berechtigungen. Die Daten liegen lokal in SQLite.",
@@ -358,8 +348,6 @@
     },
     "el-pollo-loco": {
       "type": "Jump-and-run in JavaScript",
-      "role": "Allein entwickelt, in drei Wochen",
-      "stack": "JavaScript · HTML · CSS",
       "summary": "In El Pollo Loco sammelt die Spielfigur Münzen und Salsa-Flaschen, um am Ende den Endgegner zu besiegen. Das Spiel habe ich allein in drei Wochen entwickelt.",
       "role_fact": "Allein entwickelt",
       "duration": "3 Wochen",
@@ -375,8 +363,6 @@
     },
     "pokedex": {
       "type": "Pokémon-Lexikon mit Live-Daten",
-      "role": "Allein entwickelt, in zwei Wochen",
-      "stack": "JavaScript · Vite",
       "summary": "Ein Pokémon-Lexikon, das seine Daten live aus der PokéAPI lädt. Man kann Pokémon suchen und sich Werte, Entwicklungen und Attacken anschauen. Ich habe es allein in zwei Wochen entwickelt.",
       "role_fact": "Allein entwickelt",
       "duration": "2 Wochen",
