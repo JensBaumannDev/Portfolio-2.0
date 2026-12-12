@@ -7,7 +7,13 @@
 .feature {
   @include band;
   @include band-tint;
+  --pager: #{rem(0)};
+  padding-block: clamp(#{rem(64)}, 6vw, #{rem(96)});
   text-align: center;
+}
+
+:host(.has-gallery) .feature {
+  --pager: #{rem(62)};
 }
 
 :host(.dark) .feature {
@@ -47,30 +53,94 @@ h2 {
 
 .shot {
   display: block;
-  width: min(max(#{rem(820)}, 45vw), 100%);
-  height: auto;
-  margin: clamp(#{rem(40)}, 5vw, #{rem(64)}) auto 0;
+  width: min(
+    100%,
+    max(#{rem(820)}, 45vw),
+    max(#{rem(640)}, calc((100svh - #{rem(640)} - var(--pager)) * 1.54))
+  );
+  margin: clamp(#{rem(32)}, 3.5vw, #{rem(48)}) auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-sm;
+  background: none;
+  cursor: zoom-in;
+  touch-action: pan-y;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: shot-in 0.3s $ease;
+  }
 }
 
-.meta {
-  margin-top: rem(18);
-  font-weight: $font-weight-semibold;
-  color: $color-label;
+.pager {
+  @include flex(row, nowrap, center, center);
+  gap: rem(8);
+  margin-top: rem(16);
+}
+
+.arrow {
+  @include arrow-button;
+}
+
+.dots {
+  @include flex(row, nowrap, center, center);
+
+  button {
+    @include dot;
+  }
+}
+
+.sr-only {
+  @include visually-hidden;
+}
+
+@keyframes shot-in {
+  from {
+    opacity: 0;
+  }
 }
 
 :host(.dark) {
   .kicker,
-  .lead,
-  .meta {
+  .lead {
     color: $color-on-dark-muted;
+  }
+
+  .arrow {
+    @include arrow-button(true);
+  }
+
+  .dots button {
+    @include dot(true);
+  }
+
+  .arrow:focus-visible,
+  .dots button:focus-visible {
+    @include focus-ring($color-on-dark);
   }
 
   .lead b {
     color: $color-on-dark;
   }
+
+  .shot:focus-visible {
+    @include focus-ring($color-on-dark);
+  }
 }
 
 /* #region RESPONSIVE */
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    animation: none;
+  }
+}
+
 @include phone {
   .btns {
     @include stack-buttons;

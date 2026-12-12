@@ -10,6 +10,7 @@ export interface ShowcaseProject {
   readonly imageWidth: number;
   readonly imageHeight: number;
   readonly frameInset?: string;
+  readonly gallery?: readonly string[];
   readonly facts: readonly ShowcaseProjectFact[];
   readonly technologies: readonly string[];
   readonly features: readonly string[];
@@ -26,6 +27,14 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     imageWidth: 1540,
     imageHeight: 1000,
     frameInset: '4% 3.246753% 6%',
+    gallery: [
+      '/img/projects/browser/snipatlas-setup.webp',
+      '/img/projects/browser/snipatlas-structure.webp',
+      '/img/projects/browser/snipatlas-commands.webp',
+      '/img/projects/browser/snipatlas-ai-coding.webp',
+      '/img/projects/browser/snipatlas-glossary.webp',
+      '/img/projects/browser/snipatlas-concepts.webp',
+    ],
     facts: ['role'],
     technologies: ['Angular', 'TypeScript', 'Django REST', 'PostgreSQL', 'Docker'],
     features: ['authentication', 'ssr', 'progress', 'docker'],
@@ -148,3 +157,11 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
 
 export const projectsBySlug = (slugs: readonly string[]): ShowcaseProject[] =>
   slugs.flatMap((slug) => SHOWCASE_PROJECTS.filter((project) => project.slug === slug));
+
+export const screenshotsOf = (project: ShowcaseProject): readonly string[] => [
+  project.browserImage,
+  ...(project.gallery ?? []),
+];
+
+export const wrapIndex = (index: number, delta: number, total: number): number =>
+  (index + delta + total) % total;

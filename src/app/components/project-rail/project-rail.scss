@@ -27,24 +27,7 @@ h2 {
 }
 
 .arrow {
-  @include flex(row, nowrap, center, center);
-  width: rem(46);
-  height: rem(46);
-  padding: 0;
-  border-radius: $radius-button;
-  background: $color-white;
-  color: $color-ink;
-  font-size: rem(18);
-  transition: background-color 0.15s ease-out;
-
-  &:hover {
-    background: $color-line;
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
+  @include arrow-button;
 }
 
 .rail {
@@ -170,24 +153,7 @@ h3 {
   margin-top: rem(24);
 
   button {
-    @include flex(row, nowrap, center, center);
-    width: rem(24);
-    height: rem(24);
-    padding: 0;
-    border-radius: 50%;
-    background: none;
-
-    &::before {
-      content: '';
-      width: rem(10);
-      height: rem(10);
-      border-radius: 50%;
-      background: $color-dot;
-    }
-  }
-
-  button.on::before {
-    background: $color-ink;
+    @include dot;
   }
 }
 

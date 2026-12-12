@@ -1,7 +1,9 @@
 @let p = project();
 @let key = 'work.' + p.slug;
 <section class="feature" [attr.aria-labelledby]="'feature-' + p.slug">
-  <p class="kicker">{{ 'work.labels.' + p.category | translate }} · {{ key + '.kind' | translate }}</p>
+  <p class="kicker">
+    {{ 'work.labels.' + p.category | translate }} · {{ key + '.kind' | translate }}
+  </p>
   <h2 [id]="'feature-' + p.slug">{{ p.name }}</h2>
   <p class="lead">
     <b>{{ key + '.lead_strong' | translate }}</b> {{ key + '.lead' | translate }}
@@ -22,13 +24,58 @@
       >{{ 'home.rail.live' | translate }}</a
     >
   </div>
-  <img
+  <button
     class="shot"
-    [ngSrc]="p.browserImage"
-    [width]="p.imageWidth"
-    [height]="p.imageHeight"
-    sizes="(max-width: 900px) 100vw, (max-width: 1820px) 60vw, 45vw"
-    [alt]="'work.labels.browser_alt' | translate: { name: p.name }"
-  />
-  <p class="meta">{{ key + '.role' | translate }} · {{ key + '.stack' | translate }}</p>
+    type="button"
+    appSwipe
+    [attr.aria-label]="'work.labels.enlarge' | translate: { name: p.name }"
+    (swiped)="step($event)"
+    (click)="viewer.open(p, index())"
+  >
+    @for (src of [current()]; track src) {
+      <img
+        [ngSrc]="src"
+        [width]="p.imageWidth"
+        [height]="p.imageHeight"
+        sizes="(max-width: 900px) 100vw, (max-width: 1820px) 60vw, 45vw"
+        alt=""
+      />
+    }
+  </button>
+  @if (shots().length > 1) {
+    <div class="pager">
+      <button
+        class="arrow"
+        type="button"
+        [attr.aria-label]="'work.labels.shot_prev' | translate: { name: p.name }"
+        (click)="step(-1)"
+      >
+        <ng-icon name="lucideChevronLeft" aria-hidden="true" />
+      </button>
+      <p class="sr-only" aria-live="polite">
+        {{ 'work.labels.shot_count' | translate: { current: index() + 1, total: shots().length } }}
+      </p>
+      <div class="dots">
+        @for (shot of shots(); track shot; let i = $index) {
+          <button
+            type="button"
+            [class.on]="i === index()"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            [attr.aria-label]="'work.labels.shot_dot' | translate: { index: i + 1 }"
+            (click)="index.set(i)"
+          ></button>
+        }
+      </div>
+      <button
+        class="arrow"
+        type="button"
+        [attr.aria-label]="'work.labels.shot_next' | translate: { name: p.name }"
+        (click)="step(1)"
+      >
+        <ng-icon name="lucideChevronRight" aria-hidden="true" />
+      </button>
+    </div>
+  }
 </section>
+
+<app-shot-viewer #viewer />
