@@ -27,7 +27,7 @@ h2 {
 }
 
 .arrow {
-  @include arrow-button;
+  @include arrow-button(true);
 }
 
 .rail {

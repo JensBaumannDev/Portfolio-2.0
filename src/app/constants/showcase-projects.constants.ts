@@ -49,6 +49,11 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     imageWidth: 1540,
     imageHeight: 1000,
     frameInset: '4% 3.246753% 6%',
+    gallery: [
+      '/img/projects/browser/jobtrail-applications.webp',
+      '/img/projects/browser/jobtrail-watchlist.webp',
+      '/img/projects/browser/jobtrail-pdf.webp',
+    ],
     facts: ['role'],
     technologies: ['Angular', 'TypeScript', 'Django REST', 'PostgreSQL', 'Docker'],
     features: ['guest_demo', 'overview', 'pdf', 'pwa'],

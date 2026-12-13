@@ -294,7 +294,7 @@
   }
 }
 
-@mixin arrow-button($dark: false) {
+@mixin arrow-button($filled: false) {
   @include flex(row, nowrap, center, center);
   width: fn.rem(46);
   height: fn.rem(46);
@@ -302,9 +302,9 @@
   border-radius: vars.$radius-button;
   font-size: fn.rem(18);
 
-  @if $dark {
-    background: vars.$color-arrow-dark;
-    color: vars.$color-on-dark;
+  @if $filled {
+    background: vars.$color-dark;
+    color: vars.$color-white;
   } @else {
     background: vars.$color-white;
     color: vars.$color-ink;

@@ -24,28 +24,28 @@
       >{{ 'home.rail.live' | translate }}</a
     >
   </div>
-  <button
-    class="shot"
-    type="button"
-    appSwipe
-    [attr.aria-label]="'work.labels.enlarge' | translate: { name: p.name }"
-    (swiped)="step($event)"
-    (click)="viewer.open(p, index())"
-  >
-    @for (src of [current()]; track src) {
-      <img
-        [ngSrc]="src"
-        [width]="p.imageWidth"
-        [height]="p.imageHeight"
-        sizes="(max-width: 900px) 100vw, (max-width: 1820px) 60vw, 45vw"
-        alt=""
-      />
-    }
-  </button>
-  @if (shots().length > 1) {
-    <div class="pager">
+  <div class="stage">
+    <button
+      class="shot"
+      type="button"
+      appSwipe
+      [attr.aria-label]="'work.labels.enlarge' | translate: { name: p.name }"
+      (swiped)="step($event)"
+      (click)="viewer.open(p, index())"
+    >
+      @for (src of [current()]; track src) {
+        <img
+          [ngSrc]="src"
+          [width]="p.imageWidth"
+          [height]="p.imageHeight"
+          sizes="(max-width: 900px) 100vw, (max-width: 1820px) 60vw, 45vw"
+          alt=""
+        />
+      }
+    </button>
+    @if (shots().length > 1) {
       <button
-        class="arrow"
+        class="arrow prev"
         type="button"
         [attr.aria-label]="'work.labels.shot_prev' | translate: { name: p.name }"
         (click)="step(-1)"
@@ -67,15 +67,15 @@
         }
       </div>
       <button
-        class="arrow"
+        class="arrow next"
         type="button"
         [attr.aria-label]="'work.labels.shot_next' | translate: { name: p.name }"
         (click)="step(1)"
       >
         <ng-icon name="lucideChevronRight" aria-hidden="true" />
       </button>
-    </div>
-  }
+    }
+  </div>
 </section>
 
 <app-shot-viewer #viewer />
