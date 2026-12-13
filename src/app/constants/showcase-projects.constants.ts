@@ -45,7 +45,7 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'jobtrail',
     name: 'Jobtrail',
     category: 'fullstack',
-    browserImage: '/img/projects/browser/jobtrail.webp',
+    browserImage: '/img/projects/browser/jobtrail-dashboard.webp',
     imageWidth: 1540,
     imageHeight: 1000,
     frameInset: '4% 3.246753% 6%',
