@@ -68,18 +68,7 @@ app-page-hero {
 }
 
 .pj-arrow {
-  @include flex(row, nowrap, center, center);
-  width: rem(48);
-  height: rem(48);
-  border-radius: $radius-button;
-  background: $color-arrow-dark;
-  color: $color-on-dark;
-  font-size: rem(24);
-  transition: background-color 0.15s;
-
-  &:hover {
-    background: $color-dark;
-  }
+  @include arrow-button;
 
   &.prev {
     grid-area: prev;
@@ -217,12 +206,6 @@ app-page-hero {
       'mock mock mock'
       'prev dots next';
     column-gap: rem(12);
-  }
-
-  .pj-arrow {
-    width: rem(40);
-    height: rem(40);
-    font-size: rem(20);
   }
 
   .pj-btns {
