@@ -110,46 +110,146 @@
     column-gap: rem(16);
   }
 
-  .nav-mid,
   .socials {
     display: none;
   }
 
-  .language {
-    padding-right: 0;
-    border-right: 0;
+  .nav-end > .language {
+    display: none;
   }
 
   .menu {
     @include flex(row, nowrap, center, center);
-    min-height: rem(38);
-    padding: rem(8) rem(14);
-    background: $color-surface;
+    width: rem(44);
+    height: rem(44);
+    margin-right: rem(-10);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: rem(24);
     color: $color-ink;
+    cursor: pointer;
+    transition: color 0.15s ease-out;
 
     &:hover {
-      background: $color-surface-hover;
+      color: $color-blue-active;
     }
   }
 
-  .open .nav-mid {
+  .nav-mid {
     @include flex(column, nowrap, flex-start, stretch);
     position: absolute;
     top: $nav-height;
     right: 0;
     left: 0;
-    padding: rem(8) $gutter rem(20);
+    padding: rem(8) $gutter rem(32);
+    border-bottom: 1px solid $color-line;
     background: $color-white;
-    box-shadow: 0 12px 24px fade($color-black, 0.08);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 0.32s;
+
+    > * {
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 0.16s ease-out,
+        transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+    }
   }
 
-  .open .l {
+  .open .nav-mid {
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s;
+
+    > * {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.3s ease-out,
+        transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+
+      @for $i from 1 through 5 {
+        &:nth-child(#{$i}) {
+          transition-delay: #{0.04s + ($i - 1) * 0.03s};
+        }
+      }
+    }
+  }
+
+  .l {
     padding: rem(14) rem(12);
     font-size: rem(18);
+    text-align: center;
   }
 
-  .open .in-menu {
+  .in-menu {
     display: block;
+  }
+
+  .menu-foot {
+    @include flex(column, nowrap, flex-start, center);
+    gap: rem(12);
+    margin-top: rem(12);
+    padding-top: rem(20);
+    border-top: 1px solid $color-line;
+
+    .language {
+      padding-right: 0;
+      border-right: 0;
+    }
+
+    .lang {
+      min-width: rem(48);
+      font-size: rem(18);
+    }
+
+    .socials {
+      display: flex;
+      gap: rem(12);
+    }
+
+    .soc {
+      width: rem(48);
+      height: rem(48);
+      font-size: rem(26);
+      color: $color-ink;
+
+      &:hover {
+        color: $color-blue-active;
+      }
+    }
+  }
+
+  .legal {
+    @include flex(row, wrap, center, center);
+    gap: 0 rem(24);
+
+    a {
+      @include flex(row, nowrap, center, center);
+      min-height: rem(44);
+      font-weight: $font-weight-semibold;
+      color: $color-label;
+      transition: color 0.15s ease-out;
+
+      &:hover {
+        color: $color-blue-active;
+      }
+    }
+  }
+}
+
+@media (max-width: $bp-nav-compact) and (prefers-reduced-motion: reduce) {
+  .nav-mid,
+  .open .nav-mid,
+  .nav-mid > *,
+  .open .nav-mid > * {
+    transition-delay: 0s;
   }
 }
 /* #endregion */

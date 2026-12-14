@@ -10,56 +10,71 @@
         link.labelKey | translate
       }}</a>
     }
-    @for (social of socials; track social.label) {
-      <a class="l in-menu" [href]="social.url" target="_blank" rel="noopener noreferrer">{{
-        social.label
-      }}</a>
-    }
-    <a class="l in-menu" [href]="mailto">{{ 'nav.email' | translate }}</a>
+    <div class="menu-foot in-menu">
+      <ng-container [ngTemplateOutlet]="languageSwitch" />
+      <ng-container [ngTemplateOutlet]="socialLinks" />
+      <div class="legal">
+        <a routerLink="/legal-notice" (click)="menuOpen.set(false)">{{
+          'footer.legal' | translate
+        }}</a>
+        <a routerLink="/privacy-policy" (click)="menuOpen.set(false)">{{
+          'footer.privacy' | translate
+        }}</a>
+      </div>
+    </div>
   </nav>
   <div class="nav-end">
-    <div class="language" role="group" [attr.aria-label]="'nav.language' | translate">
-      @for (language of languages; track language.code; let first = $first) {
-        @if (!first) {
-          <span class="sep" aria-hidden="true">|</span>
-        }
-        <button
-          class="lang"
-          type="button"
-          [class.on]="currentLanguage() === language.code"
-          [attr.aria-pressed]="currentLanguage() === language.code"
-          [attr.aria-label]="language.name"
-          [attr.lang]="language.code"
-          (click)="switchLanguage(language.code)"
-        >
-          {{ language.code.toUpperCase() }}
-        </button>
-      }
-    </div>
-    <div class="socials" role="group" [attr.aria-label]="'a11y.social_links' | translate">
-      @for (social of socials; track social.label) {
-        <a
-          class="soc"
-          [href]="social.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          [attr.aria-label]="social.label"
-          ><ng-icon [name]="social.icon" aria-hidden="true"
-        /></a>
-      }
-      <a class="soc" [href]="mailto" [attr.aria-label]="'nav.email' | translate"
-        ><ng-icon name="lucideMail" aria-hidden="true"
-      /></a>
-    </div>
+    <ng-container [ngTemplateOutlet]="languageSwitch" />
+    <ng-container [ngTemplateOutlet]="socialLinks" />
 
     <button
-      class="b menu"
+      class="menu"
       type="button"
       aria-controls="primary-navigation"
       [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="(menuOpen() ? 'nav.close' : 'nav.menu') | translate"
       (click)="menuOpen.set(!menuOpen())"
     >
-      {{ (menuOpen() ? 'nav.close' : 'nav.menu') | translate }}
+      <ng-icon [name]="menuOpen() ? 'lucideX' : 'lucideMenu'" aria-hidden="true" />
     </button>
   </div>
 </header>
+
+<ng-template #languageSwitch>
+  <div class="language" role="group" [attr.aria-label]="'nav.language' | translate">
+    @for (language of languages; track language.code; let first = $first) {
+      @if (!first) {
+        <span class="sep" aria-hidden="true">|</span>
+      }
+      <button
+        class="lang"
+        type="button"
+        [class.on]="currentLanguage() === language.code"
+        [attr.aria-pressed]="currentLanguage() === language.code"
+        [attr.aria-label]="language.name"
+        [attr.lang]="language.code"
+        (click)="switchLanguage(language.code)"
+      >
+        {{ language.code.toUpperCase() }}
+      </button>
+    }
+  </div>
+</ng-template>
+
+<ng-template #socialLinks>
+  <div class="socials" role="group" [attr.aria-label]="'a11y.social_links' | translate">
+    @for (social of socials; track social.label) {
+      <a
+        class="soc"
+        [href]="social.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="social.label"
+        ><ng-icon [name]="social.icon" aria-hidden="true"
+      /></a>
+    }
+    <a class="soc" [href]="mailto" [attr.aria-label]="'nav.email' | translate"
+      ><ng-icon name="lucideMail" aria-hidden="true"
+    /></a>
+  </div>
+</ng-template>
