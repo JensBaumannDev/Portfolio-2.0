@@ -15,11 +15,13 @@ import { TranslatePipe } from '@ngx-translate/core';
   imports: [TranslatePipe],
   template: `
     <header class="page-hero">
-      <div class="top">
-        <a class="back" [href]="backUrl()" (click)="back($event)"
-          ><span aria-hidden="true">‹ </span>{{ 'page.back' | translate }}</a
-        >
-      </div>
+      @if (!hideBack()) {
+        <div class="top">
+          <a class="text-link back" [href]="backUrl()" (click)="back($event)">{{
+            backLabel() | translate
+          }}</a>
+        </div>
+      }
       <p class="label">{{ label() }}</p>
       <h1>{{ title() }}</h1>
       <p class="sub" [class.separated]="separatedSub()">{{ sub() }}</p>
@@ -41,6 +43,11 @@ export class PageHero {
   readonly backFragment = input<string>();
   readonly historyBack = input(false);
   readonly fill = input(false, { transform: booleanAttribute });
+  readonly hideBack = input(false, { transform: booleanAttribute });
+  protected readonly backLabel = computed(() => {
+    if (this.backFragment() === 'projects') return 'page.back_projects';
+    return this.historyBack() ? 'page.back' : 'page.back_home';
+  });
   protected readonly backUrl = computed(() =>
     this.router.serializeUrl(this.router.createUrlTree(['/'], { fragment: this.backFragment() })),
   );

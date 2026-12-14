@@ -18,6 +18,10 @@
   }
 }
 
+:host(.plain-above) .foot::before {
+  content: none;
+}
+
 a {
   transition: color 0.15s ease-out;
 
