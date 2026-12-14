@@ -11,7 +11,8 @@
     "contact": "Kontakt",
     "menu": "Menü",
     "close": "Schließen",
-    "switch_language": "Switch to English"
+    "language": "Sprache",
+    "email": "E-Mail schreiben"
   },
   "footer": {
     "legal": "Impressum",
@@ -125,12 +126,12 @@
   "home": {
     "hero": {
       "welcome": "Willkommen",
+      "kicker": "Fullstack Developer aus Emden",
       "name": "Ich bin Jens",
-      "role": "Fullstack Developer aus Emden.",
-      "available": "Ab sofort verfügbar.",
+      "lead": "Ich entwickle performante, durchdachte Webanwendungen.",
       "label": "Willkommen",
       "cta_projects": "Projekte ansehen",
-      "cta_cv": "Lebenslauf",
+      "cta_cv": "Lebenslauf ansehen",
       "profile_alt": "Profilbild von Jens Baumann"
     },
     "rail": {
@@ -223,6 +224,7 @@
       "features": "Funktionen",
       "implementation": "Umsetzung",
       "focus": "Technischer Schwerpunkt",
+      "deep_title": "und seine Details",
       "about": "Über {{name}}",
       "live": "Live ansehen",
       "code": "Code auf GitHub",
@@ -240,10 +242,10 @@
     },
     "snipatlas": {
       "type": "Nachschlagewerk für Webentwicklung",
-      "summary": "SnipAtlas ist ein Nachschlagewerk für alle, die mit Webentwicklung anfangen. Es gibt Befehle zum Kopieren, Grundlagen mit Beispielen, Anleitungen für ganze Projekte, häufige Fehlermeldungen mit Ursache und Lösung und ein Glossar. Mit einem Konto kann man Favoriten speichern und seinen Fortschritt in den Anleitungen verfolgen. Frontend und Backend habe ich allein geschrieben.",
+      "summary": "SnipAtlas ist ein Nachschlagewerk für alle, die mit Webentwicklung anfangen. Es gibt Befehle zum Kopieren, Grundlagen mit Beispielen, Anleitungen für ganze Projekte, häufige Fehlermeldungen mit Ursache und Lösung und ein Glossar. Mit einem Konto kann man Favoriten speichern und seinen Fortschritt in den Anleitungen verfolgen. Frontend und Backend habe ich allein entwickelt.",
       "role_fact": "Frontend und Backend, allein entwickelt",
       "implementation": "Das Frontend ist Angular mit Signals und Server-Side Rendering, damit jede Seite eine eigene Adresse hat und von Suchmaschinen gefunden wird. Das Backend ist Django REST Framework mit PostgreSQL. Die Inhalte pflege ich im Django-Admin, die API liefert sie ans Frontend. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
-      "focus": "Der Login läuft über eine Session mit HttpOnly-Cookie und CSRF-Schutz, neue Konten werden per E-Mail bestätigt. Das Backend habe ich testgetrieben geschrieben: erst der Test, dann der Code. Jeder Fehlerfall der API hat seinen eigenen Test. Im Frontend war mir wichtig, dass alles bis 320 Pixel Breite funktioniert und barrierefrei ist.",
+      "focus": "Der Login läuft über eine Session mit HttpOnly-Cookie und CSRF-Schutz, neue Konten werden per E-Mail bestätigt. Das Backend ist testgetrieben entstanden: erst der Test, dann der Code. Jeder Fehlerfall der API hat seinen eigenen Test. Im Frontend war mir wichtig, dass alles bis 320 Pixel Breite funktioniert und barrierefrei ist.",
       "features": {
         "authentication": "Session-Login mit E-Mail-Bestätigung",
         "ssr": "Server-Side Rendering",
@@ -259,7 +261,7 @@
       "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche entwickelt habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
       "role_fact": "Frontend und Backend, allein entwickelt",
       "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
-      "focus": "Jeder Gast-Login legt einen eigenen Benutzer mit Beispieldaten an, der nach drei Stunden automatisch gelöscht wird. So sieht niemand die Daten anderer, und die Datenbank läuft nicht mit Demo-Daten voll. Logins sind pro IP begrenzt, die Zahl gleichzeitiger Gäste auch. Das Backend habe ich testgetrieben geschrieben, mit rund 500 Tests, und jede größere Entscheidung mit ihrem Grund festgehalten.",
+      "focus": "Jeder Gast-Login legt einen eigenen Benutzer mit Beispieldaten an, der nach drei Stunden automatisch gelöscht wird. So sieht niemand die Daten anderer, und die Datenbank läuft nicht mit Demo-Daten voll. Logins sind pro IP begrenzt, die Zahl gleichzeitiger Gäste auch. Das Backend ist testgetrieben entstanden, mit rund 500 Tests, und jede größere Entscheidung habe ich mit ihrem Grund festgehalten.",
       "features": {
         "guest_demo": "Gast-Demo mit eigenen Beispieldaten",
         "overview": "Übersicht mit Antwortquote und Terminen",
@@ -419,6 +421,12 @@
       "rules": {
         "title": "Welche Regeln gelten?",
         "text": "Ich lege fest, was in den Code darf und was nicht. Er soll leicht verständlich sein, damit man sich jederzeit schnell zurechtfindet. Sauberer Code entscheidet, ob ein Projekt performant und wartbar bleibt."
+      },
+      "build": {
+        "title": "Wie entsteht der Code?",
+        "text": "Beim Schreiben nutze ich Claude. Jede Änderung lese ich, hinterfrage sie und passe sie an, bis sie zu meinen Regeln passt. Verstehe ich etwas nicht, arbeite ich mich so lange ein, bis ich es erklären kann. Planung, Regeln und Entscheidungen von Jobtrail findest du ",
+        "link": "auf GitHub",
+        "after": "."
       }
     },
     "career": {
@@ -443,19 +451,21 @@
     "interests": {
       "musician": {
         "title": "Musiker",
-        "text": "Musik als Ausgleich zum Bildschirm"
+        "text": "Klavier, Gitarre und Bass, seit ich klein bin. Früher in Cover-Bands. Heute spiele ich Filmmusik nach und lade sie ",
+        "link": "auf YouTube",
+        "after": " hoch. Am meisten inspiriert mich Hans Zimmer."
       },
       "gamer": {
         "title": "Gamer",
-        "text": "Am liebsten Strategie, gern im Team"
+        "text": "Angefangen mit World of Warcraft und Counter-Strike. Heute mag ich Spiele mit guter Geschichte wie Red Dead Redemption 2 und Aufbauspiele, allen voran die Anno-Reihe."
       },
       "family": {
         "title": "Familie",
-        "text": "Ehemann & Vater"
+        "text": "Ich bin verheiratet, und wir haben eine kleine Tochter."
       },
       "dog": {
         "title": "Hundebesitzer",
-        "text": "Balu gehört natürlich dazu"
+        "text": "Balu ist seit 2016 bei uns und gehört einfach zur Familie."
       }
     }
   },

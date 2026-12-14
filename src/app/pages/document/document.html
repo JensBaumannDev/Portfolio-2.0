@@ -9,11 +9,11 @@
       'documents.download' | translate
     }}</a>
     @if (kind() === 'cv') {
-      <a class="b b-dark" routerLink="/documents/certificates">{{
+      <a class="text-link" routerLink="/documents/certificates">{{
         'documents.certificates.title' | translate
       }}</a>
     } @else {
-      <a class="b b-dark" routerLink="/documents/cv">{{ 'documents.cv.title' | translate }}</a>
+      <a class="text-link" routerLink="/documents/cv">{{ 'documents.cv.title' | translate }}</a>
     }
   </div>
 </app-page-hero>

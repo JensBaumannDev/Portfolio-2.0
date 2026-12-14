@@ -9,6 +9,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideChevronRight } from '@ng-icons/lucide';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MotionService } from '../../services/motion.service';
@@ -19,7 +21,8 @@ let introShown = false;
 
 @Component({
   selector: 'app-hero',
-  imports: [NgOptimizedImage, RouterLink, TranslatePipe],
+  imports: [NgIcon, NgOptimizedImage, RouterLink, TranslatePipe],
+  providers: [provideIcons({ lucideChevronRight })],
   host: { '(document:pointerdown)': 'skip()' },
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
@@ -30,7 +33,6 @@ export class Hero {
   protected readonly sections = inject(SectionScrollService);
   protected readonly step = signal(0);
   private readonly big = viewChild.required<ElementRef<HTMLElement>>('big');
-  private readonly small = viewChild.required<ElementRef<HTMLElement>>('small');
   private timers: ReturnType<typeof setTimeout>[] = [];
 
   constructor() {
@@ -54,8 +56,6 @@ export class Hero {
   private play(): void {
     if (this.step() >= 3) return;
     const big = this.big().nativeElement;
-    const small = this.small().nativeElement;
-    small.style.opacity = '0';
     big.style.filter = 'blur(16px)';
     big.style.transform = 'translate(-50%, -50%) scale(1.04)';
     void big.offsetWidth;
@@ -66,13 +66,10 @@ export class Hero {
       big.style.transform = 'translate(-50%, -50%)';
     });
     this.at(1250, () => {
-      const target = small.getBoundingClientRect();
-      const source = big.getBoundingClientRect();
-      const dx = target.left + target.width / 2 - (source.left + source.width / 2);
-      const dy = target.top + target.height / 2 - (source.top + source.height / 2);
-      big.style.transition = `transform .95s ${EASE}, color .95s ${EASE}`;
-      big.style.color = getComputedStyle(small).color;
-      big.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${target.height / source.height})`;
+      big.style.transition = `opacity .7s ${EASE}, filter .7s ${EASE}, transform .9s ${EASE}`;
+      big.style.opacity = '0';
+      big.style.filter = 'blur(12px)';
+      big.style.transform = 'translate(-50%, -50%) scale(0.96)';
       this.step.set(1);
     });
     this.at(1700, () => this.step.set(2));
@@ -86,7 +83,6 @@ export class Hero {
     const big = this.big().nativeElement;
     big.style.transition = 'none';
     big.style.opacity = '0';
-    this.small().nativeElement.style.opacity = '1';
     this.step.set(3);
   }
 

@@ -6,7 +6,7 @@
 
 .voices {
   @include band;
-  @include band-tint;
+  @include band-plain;
 }
 
 h2 {

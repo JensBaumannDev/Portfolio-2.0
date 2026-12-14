@@ -12,7 +12,7 @@
 
 .col {
   padding: 0 clamp(#{rem(20)}, 2.6vw, #{rem(40)});
-  border-left: 1px solid $color-line-on-dark;
+  border-left: 1px solid $color-tint-line;
 
   &:first-child {
     padding-left: 0;
@@ -53,10 +53,6 @@ img {
   height: rem(30);
   object-fit: contain;
   transition: transform 0.4s $ease;
-
-  &.inv {
-    filter: brightness(0) invert(1);
-  }
 }
 
 /* #region RESPONSIVE */
@@ -75,7 +71,7 @@ img {
   .col:first-child,
   .col:last-child {
     padding: rem(28) 0;
-    border-top: 1px solid $color-line-on-dark;
+    border-top: 1px solid $color-tint-line;
     border-left: 0;
   }
 

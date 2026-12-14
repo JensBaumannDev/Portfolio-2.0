@@ -7,7 +7,7 @@
 
 .band {
   @include band;
-  @include band-tint;
+  @include band-plain;
 }
 
 .legal {

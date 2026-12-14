@@ -12,7 +12,7 @@ import { CONTACT_EMAIL } from '../../constants/site.constants';
       <p>{{ 'home.contact.text' | translate }}</p>
       <div class="btns">
         <a class="b b-blue" [href]="'mailto:' + email">{{ 'home.contact.mail' | translate }}</a>
-        <a class="b b-dark" routerLink="/contact">{{ 'home.contact.form' | translate }}</a>
+        <a class="text-link" routerLink="/contact">{{ 'home.contact.form' | translate }}</a>
       </div>
     </section>
   `,

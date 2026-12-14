@@ -2,11 +2,20 @@
 
 .foot {
   @include flex(row, wrap, center, center);
+  position: relative;
   gap: rem(8) rem(28);
-  margin-top: $section-seam;
   padding: rem(36) $band-inline rem(44);
-  background: $color-tint;
+  background: $color-band;
   color: $color-label;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: $band-inline;
+    left: $band-inline;
+    border-top: 1px solid $color-tint-line;
+  }
 }
 
 a {

@@ -9,7 +9,6 @@ export interface ShowcaseProject {
   readonly browserImage: string;
   readonly imageWidth: number;
   readonly imageHeight: number;
-  readonly frameInset?: string;
   readonly gallery?: readonly string[];
   readonly facts: readonly ShowcaseProjectFact[];
   readonly technologies: readonly string[];
@@ -26,7 +25,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/snipatlas.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     gallery: [
       '/img/projects/browser/snipatlas-setup.webp',
       '/img/projects/browser/snipatlas-structure.webp',
@@ -48,7 +46,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/jobtrail-dashboard.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     gallery: [
       '/img/projects/browser/jobtrail-applications.webp',
       '/img/projects/browser/jobtrail-watchlist.webp',
@@ -64,10 +61,9 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     slug: 'videoflix',
     name: 'Videoflix',
     category: 'backend',
-    browserImage: '/img/projects/browser/videoflix.webp',
-    imageWidth: 1440,
-    imageHeight: 900,
-    frameInset: '0 0 3.75%',
+    browserImage: '/img/projects/browser/videoflix-frame.webp',
+    imageWidth: 1540,
+    imageHeight: 1000,
     facts: ['role'],
     technologies: ['Python', 'Django REST', 'PostgreSQL', 'Redis', 'FFmpeg', 'Docker'],
     features: ['authentication', 'streaming', 'background_jobs', 'docker'],
@@ -81,7 +77,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/dabubble.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role', 'team', 'duration'],
     technologies: ['Angular', 'TypeScript', 'SCSS', 'Supabase'],
     features: ['authentication', 'updates', 'responsive'],
@@ -95,7 +90,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/join.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role', 'team', 'duration'],
     technologies: ['Angular', 'TypeScript', 'SCSS', 'Supabase'],
     features: ['authentication', 'updates', 'drag_drop', 'responsive'],
@@ -109,7 +103,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/coderr.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role'],
     technologies: ['Python', 'Django REST', 'SQLite'],
     features: ['authentication', 'crud', 'database'],
@@ -123,7 +116,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/kanmind.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role'],
     technologies: ['Python', 'Django REST', 'SQLite'],
     features: ['authentication', 'crud', 'database'],
@@ -137,7 +129,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/el-pollo-loco.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role', 'duration'],
     technologies: ['JavaScript', 'HTML', 'CSS'],
     features: ['oop', 'game_loop', 'collision'],
@@ -151,7 +142,6 @@ export const SHOWCASE_PROJECTS: readonly ShowcaseProject[] = [
     browserImage: '/img/projects/browser/pokedex.webp',
     imageWidth: 1540,
     imageHeight: 1000,
-    frameInset: '4% 3.246753% 6%',
     facts: ['role', 'duration'],
     technologies: ['JavaScript', 'Vite', 'HTML', 'CSS'],
     features: ['api', 'search', 'localization', 'responsive'],

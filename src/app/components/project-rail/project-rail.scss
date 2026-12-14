@@ -6,7 +6,7 @@
 
 .more {
   @include band;
-  @include band-tint;
+  @include band-plain;
   padding-inline: 0;
 }
 
@@ -53,7 +53,7 @@ h2 {
 }
 
 .slide {
-  --bloom: #{$color-glow};
+  --bloom: #{$color-glow-light};
   @include flex(column, nowrap, flex-start, center);
   position: relative;
   isolation: isolate;
@@ -61,8 +61,8 @@ h2 {
   min-height: rem(600);
   padding: clamp(#{rem(40)}, 4vw, #{rem(60)}) clamp(#{rem(20)}, 3vw, #{rem(48)}) 0;
   border-radius: $radius-surface;
-  background: $color-stage;
-  color: $color-on-dark;
+  background: $color-band;
+  color: $color-ink;
   text-align: center;
   scroll-snap-align: start;
   cursor: pointer;
@@ -72,9 +72,7 @@ h2 {
     position: absolute;
     inset: 0;
     z-index: $z-index-backdrop;
-    background:
-      radial-gradient(ellipse 120% 80% at 50% 50%, var(--bloom), transparent 70%),
-      radial-gradient(ellipse 90% 40% at 50% 100%, fade($color-white, 0.06), transparent 70%);
+    background: radial-gradient(ellipse 120% 80% at 50% 50%, var(--bloom), transparent 70%);
     opacity: 0;
     transition: opacity 0.6s $ease;
   }
@@ -101,7 +99,7 @@ h2 {
 
 .kicker {
   @include kicker;
-  color: $color-on-dark-muted;
+  color: $color-tint-label;
 }
 
 h3 {
@@ -112,11 +110,12 @@ h3 {
 }
 
 .text {
-  max-width: 32ch;
+  max-width: 44ch;
+  text-wrap: balance;
   margin: rem(12) auto rem(24);
   font-size: clamp(#{rem(18)}, 1.4vw, #{rem(21)});
   line-height: 1.35;
-  color: $color-on-dark-muted;
+  color: $color-text;
 }
 
 .btns {

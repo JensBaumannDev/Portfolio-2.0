@@ -19,11 +19,11 @@ import {
   templateUrl: './featured-project.html',
   styleUrl: './featured-project.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.dark]': 'dark()', '[class.has-gallery]': 'shots().length > 1' },
+  host: { '[class.tinted]': 'tinted()', '[class.has-gallery]': 'shots().length > 1' },
 })
 export class FeaturedProject {
   readonly project = input.required<ShowcaseProject>();
-  readonly dark = input(false);
+  readonly tinted = input(false);
   protected readonly shots = computed(() => screenshotsOf(this.project()));
   protected readonly index = signal(0);
   protected readonly current = computed(() => this.shots()[this.index()]);

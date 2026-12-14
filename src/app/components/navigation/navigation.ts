@@ -1,16 +1,9 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { faBrandGithub, faBrandLinkedin } from '@ng-icons/font-awesome/brands';
-import { lucideGlobe } from '@ng-icons/lucide';
+import { lucideMail } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MALT_ICON, SOCIAL_LINKS } from '../../constants/site.constants';
+import { CONTACT_EMAIL, GITHUB_LINK, LINKEDIN_LINK } from '../../constants/site.constants';
 import { AppLanguage, LanguageService } from '../../services/language.service';
 import { SectionScrollService } from '../../services/section-scroll.service';
 
@@ -22,7 +15,7 @@ interface NavLink {
 @Component({
   selector: 'app-navigation',
   imports: [NgIcon, TranslatePipe],
-  providers: [provideIcons({ faBrandGithub, faBrandLinkedin, lucideGlobe, maltIcon: MALT_ICON })],
+  providers: [provideIcons({ faBrandGithub, faBrandLinkedin, lucideMail })],
   host: {
     '(document:keydown.escape)': 'menuOpen.set(false)',
     '(document:click)': 'onDocumentClick($event)',
@@ -36,10 +29,13 @@ export class Navigation {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly language = inject(LanguageService);
   protected readonly menuOpen = signal(false);
-  protected readonly otherLanguage = computed<AppLanguage>(() =>
-    this.language.current() === 'en' ? 'de' : 'en',
-  );
-  protected readonly socials = SOCIAL_LINKS;
+  protected readonly currentLanguage = this.language.current;
+  protected readonly languages: readonly { code: AppLanguage; name: string }[] = [
+    { code: 'de', name: 'Deutsch' },
+    { code: 'en', name: 'English' },
+  ];
+  protected readonly socials = [GITHUB_LINK, LINKEDIN_LINK];
+  protected readonly mailto = `mailto:${CONTACT_EMAIL}`;
   protected readonly links: readonly NavLink[] = [
     { section: 'projects', labelKey: 'nav.projects' },
     { section: 'about', labelKey: 'nav.about' },
@@ -47,8 +43,8 @@ export class Navigation {
     { section: 'contact', labelKey: 'nav.contact' },
   ];
 
-  protected switchLanguage(): void {
-    this.language.use(this.otherLanguage());
+  protected switchLanguage(code: AppLanguage): void {
+    this.language.use(code);
     this.menuOpen.set(false);
   }
 

@@ -6,7 +6,7 @@
 >
   <div heroActions class="btns actions">
     <a class="b b-blue" routerLink="/documents/cv">{{ 'home.duo.cv' | translate }}</a>
-    <a class="b b-dark" routerLink="/documents/certificates">{{
+    <a class="text-link" routerLink="/documents/certificates">{{
       'home.duo.certificates' | translate
     }}</a>
   </div>
@@ -33,8 +33,8 @@
   </dl>
 </section>
 
-<div class="tiles">
-  <section class="tile career" aria-labelledby="about-career">
+<div class="path">
+  <section aria-labelledby="about-career">
     <h2 id="about-career">{{ 'about.career_title' | translate }}</h2>
     <p class="text">{{ 'about.career_intro' | translate }}</p>
     <ol class="steps" role="list">
@@ -46,14 +46,18 @@
       }
     </ol>
   </section>
-  <section class="tile work" aria-labelledby="about-work">
+  <section aria-labelledby="about-work">
     <h2 id="about-work">{{ 'about.work_title' | translate }}</h2>
     <p class="text">{{ 'about.work.intro' | translate }}</p>
     <ul class="steps plain" role="list">
       @for (step of workSteps; track step) {
         <li>
           <h3>{{ 'about.work.' + step + '.title' | translate }}</h3>
-          <p>{{ 'about.work.' + step + '.text' | translate }}</p>
+          @if (step === 'build') {
+            <p>{{ 'about.work.build.text' | translate }}<a [href]="workflowUrl" target="_blank" rel="noopener">{{ 'about.work.build.link' | translate }}</a>{{ 'about.work.build.after' | translate }}</p>
+          } @else {
+            <p>{{ 'about.work.' + step + '.text' | translate }}</p>
+          }
         </li>
       }
     </ul>
@@ -66,7 +70,11 @@
     @for (interest of interests; track interest) {
       <li>
         <h3>{{ 'about.interests.' + interest + '.title' | translate }}</h3>
-        <p>{{ 'about.interests.' + interest + '.text' | translate }}</p>
+        @if (interest === 'musician') {
+          <p>{{ 'about.interests.musician.text' | translate }}<a [href]="musicUrl" target="_blank" rel="noopener">{{ 'about.interests.musician.link' | translate }}</a>{{ 'about.interests.musician.after' | translate }}</p>
+        } @else {
+          <p>{{ 'about.interests.' + interest + '.text' | translate }}</p>
+        }
       </li>
     }
   </ul>

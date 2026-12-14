@@ -6,7 +6,7 @@
 
 .feature {
   @include band;
-  @include band-tint;
+  @include band-plain;
   --pager: #{rem(0)};
   --side: #{rem(0)};
   padding-block: clamp(#{rem(64)}, 6vw, #{rem(96)});
@@ -18,9 +18,8 @@
   --side: #{rem(140)};
 }
 
-:host(.dark) .feature {
-  @include band-stage;
-  @include stage-glow;
+:host(.tinted) .feature {
+  @include band-glow(50% 65%);
 }
 
 .kicker {
@@ -98,6 +97,10 @@ h2 {
   @include arrow-button(true);
 }
 
+:host(.tinted) .arrow {
+  @include arrow-button;
+}
+
 .prev {
   grid-area: prev;
   justify-self: end;
@@ -125,34 +128,6 @@ h2 {
 @keyframes shot-in {
   from {
     opacity: 0;
-  }
-}
-
-:host(.dark) {
-  .kicker,
-  .lead {
-    color: $color-on-dark-muted;
-  }
-
-  .arrow {
-    @include arrow-button;
-  }
-
-  .dots button {
-    @include dot(true);
-  }
-
-  .arrow:focus-visible,
-  .dots button:focus-visible {
-    @include focus-ring($color-on-dark);
-  }
-
-  .lead b {
-    color: $color-on-dark;
-  }
-
-  .shot:focus-visible {
-    @include focus-ring($color-on-dark);
   }
 }
 

@@ -16,8 +16,19 @@
 
 .intro {
   @include band;
-  @include band-tint;
+  @include band-plain;
   text-align: center;
+}
+
+.steps p a,
+.interests p a {
+  color: $color-blue-active;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .lead {
@@ -28,20 +39,10 @@
   @include fact-columns;
 }
 
-.tiles {
-  @include tile-grid;
-}
-
-.tile {
-  @include text-tile;
-}
-
-.career {
-  background: $color-tint-blue;
-}
-
-.work {
-  background: $color-tint-lilac;
+.path {
+  @include band;
+  @include band-tint;
+  @include split-columns;
 }
 
 .text {
@@ -90,7 +91,7 @@
 
 .free {
   @include band;
-  @include band-tint;
+  @include band-plain;
 
   h2 {
     @include heading-section;
@@ -129,6 +130,7 @@
     line-height: 1.45;
     color: $color-text;
   }
+
 }
 
 /* #region RESPONSIVE */

@@ -7,17 +7,18 @@
 >
   <p class="welcome-big" #big aria-hidden="true">{{ 'home.hero.welcome' | translate }}</p>
   <div class="hero-top">
-    <p class="welcome" #small>{{ 'home.hero.welcome' | translate }}</p>
+    <p class="kicker">{{ 'home.hero.kicker' | translate }}</p>
     <h1>{{ 'home.hero.name' | translate }}</h1>
     <p class="sub">
-      <b>{{ 'home.hero.role' | translate }}</b> {{ 'home.hero.available' | translate }}
+      {{ 'home.hero.lead' | translate }}
       <span class="stack">Angular · TypeScript · Python · Django</span>
     </p>
     <div class="btns">
-      <a class="b b-blue" href="/#projects" (click)="sections.goTo($event, 'projects')">{{
-        'home.hero.cta_projects' | translate
-      }}</a>
-      <a class="b b-dark" routerLink="/documents/cv">{{ 'home.hero.cta_cv' | translate }}</a>
+      <a class="b b-blue" href="/#projects" (click)="sections.goTo($event, 'projects')"
+        >{{ 'home.hero.cta_projects' | translate
+        }}<ng-icon class="chev" name="lucideChevronRight" aria-hidden="true"
+      /></a>
+      <a class="text-link" routerLink="/documents/cv">{{ 'home.hero.cta_cv' | translate }}</a>
     </div>
   </div>
   <div class="hero-photo">
