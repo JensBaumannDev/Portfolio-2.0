@@ -6,7 +6,7 @@
 
 .skills {
   @include band;
-  @include band-stage;
+  @include band-glow;
 }
 
 h2 {
@@ -18,12 +18,12 @@ h2 {
   font-size: rem(17);
   font-weight: $font-weight-semibold;
   letter-spacing: normal;
-  color: $color-on-dark-muted;
+  color: $color-label;
 }
 
 .divided {
   padding-top: $heading-gap;
-  border-top: 1px solid $color-line-on-dark;
+  border-top: 1px solid $color-tint-line;
 }
 
 .rows {
@@ -35,7 +35,7 @@ h2 {
 .row {
   @include flex(column, nowrap, flex-start, stretch);
   padding: 0 clamp(#{rem(20)}, 2.6vw, #{rem(40)});
-  border-left: 1px solid $color-line-on-dark;
+  border-left: 1px solid $color-tint-line;
 
   &:first-child {
     padding-left: 0;
@@ -58,7 +58,7 @@ h4 {
 .label {
   margin-bottom: rem(6);
   font-weight: $font-weight-semibold;
-  color: $color-on-dark-muted;
+  color: $color-label;
 }
 
 .text {
@@ -81,19 +81,13 @@ h4 {
   .row:first-child,
   .row:last-child {
     padding: rem(32) 0;
-    border-top: 1px solid $color-line-on-dark;
+    border-top: 1px solid $color-tint-line;
     border-left: 0;
   }
 
   .row:first-child {
     padding-top: 0;
     border-top: 0;
-  }
-}
-
-@include phone {
-  .row .b {
-    width: 100%;
   }
 }
 /* #endregion */

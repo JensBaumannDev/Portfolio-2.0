@@ -1,6 +1,10 @@
 <app-hero />
 @for (project of featured; track project.slug; let first = $first) {
-  <app-featured-project [project]="project" [dark]="!first" [attr.id]="first ? 'projects' : null" />
+  <app-featured-project
+    [project]="project"
+    [tinted]="!first"
+    [attr.id]="first ? 'projects' : null"
+  />
 }
 <app-project-rail />
 <app-intro-cards id="about" />

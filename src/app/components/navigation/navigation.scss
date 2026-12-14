@@ -14,7 +14,9 @@
   align-items: center;
   height: $nav-height;
   padding: 0 $gutter;
+  border-bottom: 1px solid $color-line;
   background: $color-white;
+  color: $color-ink;
 }
 
 .logo {
@@ -30,87 +32,92 @@
   gap: rem(4);
 }
 
-.language {
-  margin-right: rem(4);
-  padding-right: rem(12);
-  border-right: 1px solid $color-line;
-}
-
 .l {
   padding: rem(8) rem(14);
-  border-radius: $radius-button;
+  border-radius: $radius-pill;
   font-weight: $font-weight-semibold;
-  transition: background-color 0.15s ease-out;
+  transition: color 0.15s ease-out;
 
   &:hover {
-    background: fade($color-black, 0.05);
+    color: $color-blue-active;
   }
-}
-
-.nav-end,
-.socials {
-  @include flex(row, nowrap, flex-end, center);
-  gap: rem(8);
 }
 
 .nav-end {
+  @include flex(row, nowrap, flex-end, center);
   justify-self: end;
+  gap: rem(12);
 }
 
-.nav-end .b-soc,
-.language .lang {
-  min-width: rem(44);
-  min-height: rem(44);
-  padding: rem(8);
-  font-size: rem(16);
-  background: transparent;
+.language {
+  @include flex(row, nowrap, center, center);
+  padding-right: rem(12);
+  border-right: 1px solid $color-line;
   color: $color-label;
-  transition:
-    background-color 0.15s ease-out,
-    color 0.15s ease-out;
+}
 
-  &:hover {
-    background: $color-surface;
+.lang {
+  min-width: rem(32);
+  min-height: rem(44);
+  padding: 0 rem(4);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  color: $color-label;
+  cursor: pointer;
+  transition: color 0.15s ease-out;
+
+  &.on {
     color: $color-ink;
   }
 
-  .ic {
-    width: rem(16);
-    height: rem(16);
-    margin-right: rem(6);
+  &:hover {
+    color: $color-blue-active;
+  }
+}
+
+.sep {
+  color: $color-dot;
+}
+
+.socials {
+  @include flex(row, nowrap, flex-end, center);
+}
+
+.soc {
+  @include flex(row, nowrap, center, center);
+  width: rem(40);
+  height: rem(44);
+  font-size: rem(18);
+  color: $color-label;
+  transition: color 0.15s ease-out;
+
+  &:hover {
+    color: $color-blue-active;
   }
 }
 
 .menu,
-.only-phone {
+.in-menu {
   display: none;
 }
 
 /* #region RESPONSIVE */
-@media (max-width: $bp-nav-compact) and (min-width: #{$bp-phone + 1px}) {
-  .socials .soc-t {
-    display: none;
-  }
-
-  .socials .ic {
-    margin-right: 0;
-  }
-}
-
-@include phone {
+@media (max-width: $bp-nav-compact) {
   .nav {
-    grid-template-columns: 1fr auto;
-  }
-
-  .language {
-    margin-right: 0;
-    padding-right: 0;
-    border-right: 0;
+    grid-template-columns: auto 1fr;
+    column-gap: rem(16);
   }
 
   .nav-mid,
   .socials {
     display: none;
+  }
+
+  .language {
+    padding-right: 0;
+    border-right: 0;
   }
 
   .menu {
@@ -119,6 +126,10 @@
     padding: rem(8) rem(14);
     background: $color-surface;
     color: $color-ink;
+
+    &:hover {
+      background: $color-surface-hover;
+    }
   }
 
   .open .nav-mid {
@@ -127,7 +138,7 @@
     top: $nav-height;
     right: 0;
     left: 0;
-    padding: rem(8) rem(12) rem(16);
+    padding: rem(8) $gutter rem(20);
     background: $color-white;
     box-shadow: 0 12px 24px fade($color-black, 0.08);
   }
@@ -137,7 +148,7 @@
     font-size: rem(18);
   }
 
-  .open .only-phone {
+  .open .in-menu {
     display: block;
   }
 }

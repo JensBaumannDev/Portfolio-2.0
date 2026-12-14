@@ -6,7 +6,6 @@
         @for (tool of group.tools; track tool) {
           <li>
             <img
-              [class.inv]="tool === 'Django'"
               [ngSrc]="icons[tool].src"
               [width]="icons[tool].width"
               [height]="icons[tool].height"

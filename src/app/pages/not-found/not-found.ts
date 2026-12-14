@@ -10,6 +10,7 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <app-page-hero
       fill
+      hideBack
       [label]="'notfound.code' | translate"
       [title]="'notfound.title' | translate"
       [sub]="'notfound.text' | translate"

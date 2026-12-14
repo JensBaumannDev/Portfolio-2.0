@@ -66,23 +66,8 @@ button {
 }
 
 .arrow {
-  @include flex(row, nowrap, center, center);
+  @include arrow-button;
   flex-shrink: 0;
-  width: rem(44);
-  height: rem(44);
-  border-radius: $radius-button;
-  background: $color-white;
-  color: $color-ink;
-  font-size: rem(22);
-
-  &:hover {
-    background: $color-line;
-  }
-
-  &:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
 }
 
 .thumbs {
@@ -158,7 +143,7 @@ button {
   @include flex(row, nowrap, center, center);
   width: rem(40);
   height: rem(40);
-  border-radius: $radius-button;
+  border-radius: $radius-pill;
   background: $color-dark;
   color: $color-on-dark;
   font-size: rem(20);

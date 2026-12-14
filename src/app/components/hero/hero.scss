@@ -5,18 +5,20 @@
 }
 
 .hero {
-  @include stage;
   @include flex(column, nowrap, flex-start, stretch);
-  height: max(#{rem(560)}, calc(100dvh - #{$nav-height} - #{rem(110)}));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: clamp(#{rem(560)}, calc(100svh - #{$nav-height} - #{rem(90)}), #{rem(980)});
+  background: $color-band;
+  color: $color-ink;
 
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: $z-index-backdrop;
-    background:
-      radial-gradient(ellipse 45% 60% at 50% 70%, $color-glow, transparent 70%),
-      radial-gradient(ellipse 80% 40% at 50% 100%, fade($color-white, 0.06), transparent 70%);
+    background: radial-gradient(ellipse 40% 55% at 50% 75%, $color-glow-light, transparent 70%);
     opacity: 0;
     transition: opacity 1.4s $ease;
   }
@@ -35,12 +37,12 @@
   text-align: center;
 }
 
-.welcome {
-  font-size: clamp(#{rem(20)}, 2.2vw, #{rem(28)});
-  font-weight: $font-weight-bold;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: $color-on-dark-muted;
+.kicker {
+  font-size: rem(16);
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: $color-label;
 }
 
 .welcome-big {
@@ -63,14 +65,11 @@ h1 {
 }
 
 .sub {
+  max-width: rem(880);
   margin: rem(4) 0 rem(18);
   font-size: clamp(#{rem(17)}, 1.5vw, #{rem(20)});
-  color: $color-on-dark-muted;
-
-  b {
-    font-weight: $font-weight-semibold;
-    color: $color-on-dark;
-  }
+  line-height: 1.4;
+  color: $color-text;
 }
 
 .stack {
@@ -79,11 +78,17 @@ h1 {
   font-size: clamp(#{rem(16)}, 1.15vw, #{rem(17)});
   font-weight: $font-weight-semibold;
   letter-spacing: 0.01em;
-  color: $color-subtle;
+  color: $color-label;
 }
 
 .btns {
   justify-content: center;
+}
+
+.chev {
+  width: 1em;
+  height: 1em;
+  margin-left: rem(6);
 }
 
 .hero-photo {
@@ -92,7 +97,6 @@ h1 {
   flex: 1 1 0;
   min-height: 0;
   margin-top: clamp(#{rem(16)}, 3dvh, #{rem(32)});
-  filter: drop-shadow(0 0 60px fade($color-black, 0.6));
 
   img {
     object-fit: contain;
@@ -100,6 +104,7 @@ h1 {
   }
 }
 
+.kicker,
 h1,
 .sub,
 .btns,
@@ -115,6 +120,7 @@ h1,
   transform: translateY(30px);
 }
 
+.hero:not(.s-name) .kicker,
 .hero:not(.s-name) h1 {
   opacity: 0;
   transform: translateY(14px);
@@ -129,17 +135,13 @@ h1,
 
 /* #region RESPONSIVE */
 @include phone {
-  .hero {
-    height: calc(100dvh - #{$nav-height} - #{rem(70)});
-    min-height: rem(600);
-  }
-
   .btns {
     flex-direction: column;
     width: min(#{rem(320)}, 100% - #{rem(32)});
   }
 
-  .btns .b {
+  .btns .b,
+  .text-link {
     width: 100%;
   }
 }

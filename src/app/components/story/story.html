@@ -12,7 +12,7 @@
         <p class="label">{{ 'home.story.in_code' | translate }}</p>
         <p class="text">{{ 'home.story.' + row.key + '.now' | translate }}</p>
         <div class="btns">
-          <a class="b b-dark" [routerLink]="['/projects', row.project]">{{
+          <a class="text-link" [routerLink]="['/projects', row.project]">{{
             'home.story.' + row.key + '.cta' | translate
           }}</a>
         </div>

@@ -58,8 +58,7 @@
   color: inherit;
 
   span {
-    font-weight: vars.$font-weight-medium;
-    color: vars.$color-subtle;
+    font-weight: vars.$font-weight-regular;
   }
 }
 
@@ -71,38 +70,25 @@
 }
 
 @mixin band-tint {
-  background: vars.$color-tint;
+  background: vars.$color-band;
   color: vars.$color-ink;
-
-  h2 span {
-    color: vars.$color-tint-heading;
-  }
 }
 
-@mixin band-stage {
-  background: vars.$color-stage;
-  color: vars.$color-on-dark;
+@mixin band-glow($at: 50% 50%) {
+  background:
+    radial-gradient(ellipse 55% 45% at $at, vars.$color-glow-light, transparent 75%),
+    vars.$color-band;
+  color: vars.$color-ink;
 }
 
-@mixin stage-glow($y: 72%) {
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: vars.$z-index-backdrop;
-    background:
-      radial-gradient(ellipse 45% 60% at 50% $y, vars.$color-glow, transparent 70%),
-      radial-gradient(
-        ellipse 80% 40% at 50% 100%,
-        fn.fade(vars.$color-white, 0.06),
-        transparent 70%
-      );
-  }
+@mixin band-plain {
+  background: vars.$color-white;
+  color: vars.$color-ink;
 }
 
 @mixin tile-glow($tint) {
   background:
-    radial-gradient(ellipse 70% 55% at 50% 85%, vars.$color-glow-strong, transparent 70%), $tint;
+    radial-gradient(ellipse 55% 45% at 50% 50%, vars.$color-glow-light, transparent 75%), $tint;
 }
 
 @mixin kicker {
@@ -116,7 +102,8 @@
   width: min(#{fn.rem(320)}, 100%);
   margin-inline: auto;
 
-  .b {
+  .b,
+  .text-link {
     width: 100%;
   }
 }
@@ -176,19 +163,33 @@
   }
 }
 
-@mixin text-tile {
-  padding: clamp(#{fn.rem(40)}, 4vw, #{fn.rem(64)}) clamp(#{fn.rem(24)}, 4vw, #{fn.rem(64)});
-  border-radius: vars.$radius-surface;
-  color: vars.$color-ink;
+@mixin heading-column {
+  font-size: clamp(#{fn.rem(30)}, 2.6vw, #{fn.rem(40)});
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+@mixin split-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-inline: max(#{vars.$band-inline}, calc((100% - #{fn.rem(1160)}) / 2));
 
   > * {
-    max-width: 60ch;
+    padding-inline: clamp(#{fn.rem(24)}, 4vw, #{fn.rem(72)});
+    border-left: 1px solid vars.$color-tint-line;
+  }
+
+  > :first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  > :last-child {
+    padding-right: 0;
   }
 
   h2 {
-    font-size: clamp(#{fn.rem(36)}, 3.6vw, #{fn.rem(52)});
-    letter-spacing: -0.045em;
-    line-height: 1;
+    @include heading-column;
   }
 
   h3 {
@@ -198,20 +199,31 @@
   }
 
   p {
+    max-width: 60ch;
     font-size: clamp(#{fn.rem(18)}, 1.4vw, #{fn.rem(21)});
     line-height: 1.45;
     color: vars.$color-text;
   }
-}
-
-@mixin tile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: vars.$section-seam;
-  padding: 0 vars.$section-seam;
 
   @include below-tablet {
     grid-template-columns: minmax(0, 1fr);
+
+    > *,
+    > :first-child,
+    > :last-child {
+      padding: fn.rem(40) 0;
+      border-top: 1px solid vars.$color-tint-line;
+      border-left: 0;
+    }
+
+    > :first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    > :last-child {
+      padding-bottom: 0;
+    }
   }
 }
 
@@ -227,17 +239,9 @@
   line-height: 1;
 }
 
-@mixin stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: vars.$color-stage;
-  color: vars.$color-on-dark;
-}
-
 @mixin button-row {
   @include flex(row, wrap, flex-start, center);
-  gap: fn.rem(10);
+  gap: fn.rem(8) fn.rem(24);
 }
 
 @mixin legal-text {
@@ -294,17 +298,17 @@
   }
 }
 
-@mixin arrow-button($filled: false) {
+@mixin arrow-button($grey: false) {
   @include flex(row, nowrap, center, center);
   width: fn.rem(46);
   height: fn.rem(46);
   padding: 0;
-  border-radius: vars.$radius-button;
+  border-radius: vars.$radius-pill;
   font-size: fn.rem(18);
 
-  @if $filled {
-    background: vars.$color-dark;
-    color: vars.$color-white;
+  @if $grey {
+    background: vars.$color-band;
+    color: vars.$color-ink;
   } @else {
     background: vars.$color-white;
     color: vars.$color-ink;

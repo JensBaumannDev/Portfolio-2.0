@@ -6,8 +6,7 @@
 
 .contact {
   @include band;
-  @include band-stage;
-  @include stage-glow;
+  @include band-glow;
   text-align: center;
 }
 
@@ -20,7 +19,7 @@ p {
   margin: rem(20) auto rem(32);
   font-size: clamp(#{rem(18)}, 1.4vw, #{rem(21)});
   line-height: 1.5;
-  color: $color-on-dark-muted;
+  color: $color-text;
 }
 
 .btns {

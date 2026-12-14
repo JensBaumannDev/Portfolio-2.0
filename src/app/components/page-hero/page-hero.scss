@@ -5,8 +5,12 @@
 }
 
 .page-hero {
-  @include stage;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: 0 rem(16);
+  background: $color-band;
+  color: $color-ink;
   text-align: center;
 
   &::before {
@@ -16,36 +20,40 @@
     z-index: $z-index-backdrop;
     background: radial-gradient(
       ellipse var(--glow-width, 45%) 55% at 50% 80%,
-      $color-glow,
+      $color-glow-light,
       transparent 70%
     );
   }
 }
 
 .top {
-  @include wrap;
-  padding: rem(16) 0 clamp(#{rem(20)}, 2vw, #{rem(28)});
-  text-align: left;
+  @include flex(row, nowrap, center, center);
+  padding: clamp(#{rem(40)}, 5vw, #{rem(72)}) 0 rem(20);
 }
 
 .back {
-  font-weight: $font-weight-semibold;
-  color: $color-on-dark-muted;
-  transition: color 0.15s ease-out;
+  min-height: rem(32);
 
-  &:hover {
-    color: $color-on-dark;
+  &::after {
+    content: none;
   }
 
-  &:focus-visible {
-    @include focus-ring($color-on-dark);
+  &::before {
+    content: '';
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin-right: rem(4);
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
   }
 }
 
 .label {
   margin-bottom: rem(10);
   font-weight: $font-weight-semibold;
-  color: $color-on-dark-muted;
+  color: $color-label;
 }
 
 h1 {
@@ -57,7 +65,7 @@ h1 {
 .sub {
   margin: rem(10) 0 rem(22);
   font-size: clamp(#{rem(18)}, 1.6vw, #{rem(22)});
-  color: $color-on-dark-muted;
+  color: $color-text;
 
   &.separated {
     margin-top: clamp(#{rem(32)}, 3vw, #{rem(48)});
@@ -78,8 +86,8 @@ h1 {
     flex: 1;
   }
 
-  .top {
-    margin-bottom: auto;
+  .page-hero > :first-child {
+    margin-top: auto;
   }
 
   .page-hero::after {

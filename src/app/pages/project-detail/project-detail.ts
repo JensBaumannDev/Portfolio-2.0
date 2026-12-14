@@ -19,6 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { PageHero } from '../../components/page-hero/page-hero';
 import { ShotViewer } from '../../components/shot-viewer/shot-viewer';
 import { SHOWCASE_PROJECTS, ShowcaseProject } from '../../constants/showcase-projects.constants';
+import { FEATURE_ICON_SET, FEATURE_ICONS } from '../../constants/features.constants';
 import { TECHNOLOGY_ICONS } from '../../constants/technologies.constants';
 import { SeoService } from '../../services/seo.service';
 import { MotionService } from '../../services/motion.service';
@@ -29,7 +30,7 @@ const MOVERS =
 @Component({
   selector: 'app-project-detail',
   imports: [NgIcon, NgOptimizedImage, PageHero, RouterLink, ShotViewer, TranslatePipe],
-  providers: [provideIcons({ lucideChevronLeft, lucideChevronRight })],
+  providers: [provideIcons({ lucideChevronLeft, lucideChevronRight, ...FEATURE_ICON_SET })],
   host: { '(document:keydown)': 'onKeydown($event)' },
   templateUrl: './project-detail.html',
   styleUrl: './project-detail.scss',
@@ -51,6 +52,7 @@ export class ProjectDetail {
   readonly slug = input.required<string>();
   protected readonly projects = SHOWCASE_PROJECTS;
   protected readonly icons = TECHNOLOGY_ICONS;
+  protected readonly featureIcons = FEATURE_ICONS;
   protected readonly displayed = signal<ShowcaseProject | undefined>(undefined);
   private readonly viewer = viewChild.required(ShotViewer);
   protected direction = 0;

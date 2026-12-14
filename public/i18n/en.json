@@ -11,7 +11,8 @@
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close",
-    "switch_language": "Auf Deutsch umstellen"
+    "language": "Language",
+    "email": "Send an email"
   },
   "footer": {
     "legal": "Legal Notice",
@@ -63,7 +64,7 @@
   },
   "legal": {
     "title": "Legal Notice",
-    "date": "Status: November 2026",
+    "date": "Status: December 2026",
     "country": "Germany",
     "address_street": "Ginsterweg 15",
     "address_zip": "26725",
@@ -82,7 +83,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "date": "Status: November 2026",
+    "date": "Status: December 2026",
     "country": "Germany",
     "email_label": "Email:",
     "s1_title": "1. Data protection at a glance",
@@ -110,7 +111,9 @@
     "s6_p3": "The legal basis is Art. 6 (1) (f) GDPR; I have a legitimate interest in the anonymised analysis of user behaviour in order to optimise my website. The data is stored in the EU; however, as the provider is based in the USA, access from the USA cannot be completely ruled out. You can object to the collection by enabling the \"Do Not Track\" setting in your browser or by using a script blocker.",
     "s7_title": "7. SSL/TLS encryption",
     "s7_text": "For security reasons and to protect the transmission of confidential content, this site uses SSL/TLS encryption. You can recognise an encrypted connection by the \"https://\" in your browser's address bar and the lock symbol.",
-    "s8_title": "8. Your rights",
+    "links_title": "8. Links to other platforms",
+    "links_text": "On this website I link to my profiles on GitHub, LinkedIn, Malt and YouTube. These are plain links, not embedded content, so no data is sent to these providers when you visit this website. Only when you click a link does the provider's page open, and its privacy policy applies.",
+    "s8_title": "9. Your rights",
     "s8_intro": "You have the following rights at any time:",
     "s8_li1": "the right to information about your stored data (Art. 15 GDPR)",
     "s8_li2": "the right to rectification of incorrect data (Art. 16 GDPR)",
@@ -125,12 +128,12 @@
   "home": {
     "hero": {
       "welcome": "Welcome",
+      "kicker": "Fullstack Developer from Emden",
       "name": "I'm Jens",
-      "role": "Fullstack Developer from Emden, Germany.",
-      "available": "Available now.",
+      "lead": "I build fast, well-thought-out web applications.",
       "label": "Welcome",
       "cta_projects": "View projects",
-      "cta_cv": "CV",
+      "cta_cv": "View CV",
       "profile_alt": "Profile picture of Jens Baumann"
     },
     "rail": {
@@ -208,6 +211,8 @@
   },
   "page": {
     "back": "Back",
+    "back_home": "Back to home",
+    "back_projects": "All projects",
     "legal_label": "Legal"
   },
   "work": {
@@ -223,6 +228,7 @@
       "features": "Features",
       "implementation": "Implementation",
       "focus": "Technical focus",
+      "deep_title": "and its details",
       "about": "About {{name}}",
       "live": "View live",
       "code": "Code on GitHub",
@@ -240,10 +246,10 @@
     },
     "snipatlas": {
       "type": "Web development reference",
-      "summary": "SnipAtlas is a reference for anyone starting out in web development. It has commands to copy, basics with examples, guides for whole projects, common error messages with cause and fix, and a glossary. With an account you can save favorites and track your progress in the guides. I wrote the frontend and the backend on my own.",
+      "summary": "SnipAtlas is a reference for anyone starting out in web development. It has commands to copy, basics with examples, guides for whole projects, common error messages with cause and fix, and a glossary. With an account you can save favorites and track your progress in the guides. I developed the frontend and the backend on my own.",
       "role_fact": "Frontend and backend, developed on my own",
       "implementation": "The frontend is Angular with signals and server-side rendering, so every page has its own address and can be found by search engines. The backend is Django REST Framework with PostgreSQL. I manage the content in the Django admin, and the API delivers it to the frontend. Everything runs in Docker, online on my own server behind nginx with HTTPS.",
-      "focus": "Login works with a session in an HttpOnly cookie and CSRF protection, and new accounts are confirmed by email. I wrote the backend test-driven: first the test, then the code. Every error case of the API has its own test. In the frontend it was important to me that everything works down to 320 pixels wide and is accessible.",
+      "focus": "Login works with a session in an HttpOnly cookie and CSRF protection, and new accounts are confirmed by email. The backend was built test-driven: first the test, then the code. Every error case of the API has its own test. In the frontend it was important to me that everything works down to 320 pixels wide and is accessible.",
       "features": {
         "authentication": "Session login with email confirmation",
         "ssr": "Server-side rendering",
@@ -259,7 +265,7 @@
       "summary": "Jobtrail is the job application tracker I built for my own job search and use myself. Applications, appointments, notes and companies I'm interested in are all in one place. An overview shows the response rate, upcoming appointments and where I should follow up, and everything can be exported as a PDF. Without an account you can try the app as a guest with sample data.",
       "role_fact": "Frontend and backend, developed on my own",
       "implementation": "The frontend is Angular with signals. It calculates figures, filters and sorting right in the browser, so everything updates instantly while typing. The app can be installed as a PWA. The backend is Django REST Framework with PostgreSQL. Everything runs in Docker, online on my own server behind nginx with HTTPS.",
-      "focus": "Every guest login creates its own user with sample data, which is deleted automatically after three hours. That way nobody sees anyone else's data, and the demo doesn't fill up the database. Logins are limited per IP, and so is the number of guests at the same time. I wrote the backend test-driven, with about 500 tests, and wrote down every larger decision with its reason.",
+      "focus": "Every guest login creates its own user with sample data, which is deleted automatically after three hours. That way nobody sees anyone else's data, and the demo doesn't fill up the database. Logins are limited per IP, and so is the number of guests at the same time. The backend was built test-driven, with about 500 tests, and I wrote down every larger decision with its reason.",
       "features": {
         "guest_demo": "Guest demo with its own sample data",
         "overview": "Overview with response rate and appointments",
@@ -419,6 +425,12 @@
       "rules": {
         "title": "Which rules apply?",
         "text": "I decide what is allowed in the code and what isn't. It should be easy to understand so anyone can find their way around quickly. Clean code decides whether a project stays performant and maintainable."
+      },
+      "build": {
+        "title": "How is the code written?",
+        "text": "I write code together with Claude. I read every change, question it and adjust it until it fits my rules. If I don't understand something, I dig into it until I can explain it. You can find the planning, rules and decisions behind Jobtrail ",
+        "link": "on GitHub",
+        "after": "."
       }
     },
     "career": {
@@ -443,19 +455,21 @@
     "interests": {
       "musician": {
         "title": "Musician",
-        "text": "Music as a break from the screen"
+        "text": "Piano, guitar and bass since I was a kid. I used to play in cover bands. Today I record film music and upload it ",
+        "link": "to YouTube",
+        "after": ". My biggest inspiration is Hans Zimmer."
       },
       "gamer": {
         "title": "Gamer",
-        "text": "Mostly strategy, ideally with a team"
+        "text": "It started with World of Warcraft and Counter-Strike. Today I enjoy games with a good story like Red Dead Redemption 2 and city builders, above all the Anno series."
       },
       "family": {
         "title": "Family",
-        "text": "Husband & father"
+        "text": "I'm married and we have a little daughter."
       },
       "dog": {
         "title": "Dog Owner",
-        "text": "Balu naturally belongs here"
+        "text": "Balu has been with us since 2016 and is simply part of the family."
       }
     }
   },
