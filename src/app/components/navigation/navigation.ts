@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { faBrandGithub, faBrandLinkedin } from '@ng-icons/font-awesome/brands';
-import { lucideMail } from '@ng-icons/lucide';
+import { lucideMail, lucideMenu, lucideX } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CONTACT_EMAIL, GITHUB_LINK, LINKEDIN_LINK } from '../../constants/site.constants';
 import { AppLanguage, LanguageService } from '../../services/language.service';
@@ -14,8 +16,8 @@ interface NavLink {
 
 @Component({
   selector: 'app-navigation',
-  imports: [NgIcon, TranslatePipe],
-  providers: [provideIcons({ faBrandGithub, faBrandLinkedin, lucideMail })],
+  imports: [NgIcon, NgTemplateOutlet, RouterLink, TranslatePipe],
+  providers: [provideIcons({ faBrandGithub, faBrandLinkedin, lucideMail, lucideMenu, lucideX })],
   host: {
     '(document:keydown.escape)': 'menuOpen.set(false)',
     '(document:click)': 'onDocumentClick($event)',
