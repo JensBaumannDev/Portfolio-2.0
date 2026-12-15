@@ -150,7 +150,7 @@
   }
 }
 
-@include small {
+@include phone {
   .interests {
     grid-template-columns: minmax(0, 1fr);
 
