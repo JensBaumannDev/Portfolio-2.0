@@ -12,7 +12,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   height: $nav-height;
-  padding: 0 $gutter;
+  padding: 0 $band-inline;
   border-bottom: 1px solid $color-line;
   background: $color-white;
   color: $color-ink;
@@ -68,7 +68,7 @@
   transition: color 0.15s ease-out;
 
   &.on {
-    color: $color-ink;
+    color: $color-blue-active;
   }
 
   &:hover {
@@ -95,6 +95,10 @@
   &:hover {
     color: $color-blue-active;
   }
+
+  &.mail {
+    font-size: rem(21);
+  }
 }
 
 .menu,
@@ -103,7 +107,7 @@
 }
 
 /* #region RESPONSIVE */
-@media (max-width: $bp-nav-compact) {
+@media (max-width: $bp-tablet) {
   .nav {
     grid-template-columns: auto 1fr;
     column-gap: rem(16);
@@ -243,7 +247,7 @@
   }
 }
 
-@media (max-width: $bp-nav-compact) and (prefers-reduced-motion: reduce) {
+@media (max-width: $bp-tablet) and (prefers-reduced-motion: reduce) {
   .nav-mid,
   .open .nav-mid,
   .nav-mid > *,
