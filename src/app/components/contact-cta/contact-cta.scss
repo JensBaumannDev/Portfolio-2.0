@@ -26,6 +26,29 @@ p {
   justify-content: center;
 }
 
+.profiles {
+  @include flex(row, wrap, center, center);
+  gap: rem(8) rem(32);
+  margin-top: rem(36);
+
+  a {
+    @include flex(row, nowrap, center, center);
+    gap: rem(10);
+    min-height: rem(44);
+    font-weight: $font-weight-semibold;
+    color: $color-ink;
+    transition: color 0.15s ease-out;
+
+    &:hover {
+      color: $color-blue-active;
+    }
+  }
+
+  ng-icon {
+    font-size: rem(22);
+  }
+}
+
 /* #region RESPONSIVE */
 @include phone {
   .btns {
