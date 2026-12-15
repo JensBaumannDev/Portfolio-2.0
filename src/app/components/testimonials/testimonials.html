@@ -19,7 +19,9 @@
             target="_blank"
             rel="noopener noreferrer"
             [attr.aria-label]="(testimonial.linkKey | translate) + ': ' + testimonial.name"
-            >{{ testimonial.linkKey | translate }}</a
+            ><ng-icon [name]="testimonial.icon" aria-hidden="true" />{{
+              testimonial.linkKey | translate
+            }}</a
           >
         </figcaption>
       </figure>

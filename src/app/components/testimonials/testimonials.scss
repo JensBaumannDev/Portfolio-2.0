@@ -55,6 +55,11 @@ figcaption {
     margin-bottom: rem(14);
     color: $color-label;
   }
+
+  ng-icon {
+    margin-right: rem(8);
+    font-size: rem(18);
+  }
 }
 
 /* #region RESPONSIVE */
