@@ -21,11 +21,6 @@ h2 {
   color: $color-label;
 }
 
-.divided {
-  padding-top: $heading-gap;
-  border-top: 1px solid $color-tint-line;
-}
-
 .rows {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

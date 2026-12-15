@@ -55,7 +55,7 @@ $section-seam: fn.rem(12);
 $heading-gap: clamp(#{fn.rem(40)}, 5vw, #{fn.rem(72)});
 $page-padding-bottom: clamp(#{fn.rem(40)}, 5vw, #{fn.rem(72)});
 $nav-height: fn.rem(48);
-$container-width: fn.rem(1880);
+$container-width: fn.rem(1440);
 $band-inline: max(#{$gutter}, calc((100% - #{$container-width}) / 2));
 $content-width: fn.rem(1180);
 
@@ -64,8 +64,6 @@ $ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 $bp-small: 400px;
 $bp-phone: 760px;
 $bp-tablet: 1000px;
-$bp-nav-compact: 1180px;
-$bp-rail-three: 1800px;
 $bp-short: 820px;
 
 $z-index-backdrop: -1;

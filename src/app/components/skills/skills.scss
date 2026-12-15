@@ -7,26 +7,38 @@
 .tech {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(#{rem(12)}, 1.2vw, #{rem(20)});
   margin-top: rem(28);
 }
 
-.col {
-  padding: 0 clamp(#{rem(20)}, 2.6vw, #{rem(40)});
-  border-left: 1px solid $color-tint-line;
+.card {
+  padding: clamp(#{rem(28)}, 2.6vw, #{rem(40)});
+  border-radius: $radius-surface;
+  background: $color-white;
+}
 
-  &:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
+.head {
+  @include flex(row, nowrap, flex-start, center);
+  gap: rem(16);
+  margin-bottom: rem(28);
+}
 
-  &:last-child {
-    padding-right: 0;
+.badge {
+  @include flex(row, nowrap, center, center);
+  flex: none;
+  width: rem(52);
+  height: rem(52);
+  border-radius: $radius-surface;
+  background: $color-blue;
+  color: $color-white;
+
+  ng-icon {
+    font-size: rem(26);
   }
 }
 
 h4 {
-  margin-bottom: rem(28);
-  font-size: clamp(#{rem(30)}, 2.8vw, #{rem(40)});
+  font-size: clamp(#{rem(28)}, 2.4vw, #{rem(36)});
   font-weight: $font-weight-bold;
   letter-spacing: -0.04em;
   line-height: 1.05;
@@ -64,30 +76,7 @@ img {
 
 @include below-tablet {
   .tech {
-    grid-template-columns: 1fr;
-  }
-
-  .col,
-  .col:first-child,
-  .col:last-child {
-    padding: rem(28) 0;
-    border-top: 1px solid $color-tint-line;
-    border-left: 0;
-  }
-
-  .col:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  h4 {
-    text-align: center;
-  }
-
-  ul {
-    width: fit-content;
-    margin-inline: auto;
-    column-gap: clamp(#{rem(16)}, 8vw, #{rem(40)});
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
