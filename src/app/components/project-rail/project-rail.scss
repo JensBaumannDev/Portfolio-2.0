@@ -163,12 +163,6 @@ h3 {
   }
 }
 
-@media (min-width: $bp-rail-three) {
-  .rail {
-    --per: 3;
-  }
-}
-
 @media (hover: hover) {
   .slide:hover {
     @include slide-active;
