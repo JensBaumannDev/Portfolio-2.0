@@ -166,7 +166,7 @@
         "skill": "Prioritäten setzen",
         "then_label": "Als Abteilungsleiter",
         "then": "Ich habe jeden Tag geplant, wer wann was macht und was Vorrang hat, und nebenbei selbst verkauft.",
-        "now": "Bei Join habe ich die Projekt- und Ordnerstruktur aufgesetzt, die Aufgaben gemeinsam mit dem Team verteilt und jeden Pull Request gegengelesen, bevor ich ihn gemergt habe.",
+        "now": "Bei Join haben wir nach Scrum in Sprints gearbeitet. Ich habe die Projekt- und Ordnerstruktur aufgesetzt, die Aufgaben im Team verteilt und jeden Pull Request gegengelesen, bevor ich ihn gemergt habe.",
         "cta": "Join ansehen"
       },
       "debugging": {
@@ -248,7 +248,7 @@
       "type": "Nachschlagewerk für Webentwicklung",
       "summary": "SnipAtlas ist ein Nachschlagewerk für alle, die mit Webentwicklung anfangen. Es gibt Befehle zum Kopieren, Grundlagen mit Beispielen, Anleitungen für ganze Projekte, häufige Fehlermeldungen mit Ursache und Lösung und ein Glossar. Mit einem Konto kann man Favoriten speichern und seinen Fortschritt in den Anleitungen verfolgen. Frontend und Backend habe ich allein entwickelt.",
       "role_fact": "Frontend und Backend, allein entwickelt",
-      "implementation": "Das Frontend ist Angular mit Signals und Server-Side Rendering, damit jede Seite eine eigene Adresse hat und von Suchmaschinen gefunden wird. Das Backend ist Django REST Framework mit PostgreSQL. Die Inhalte pflege ich im Django-Admin, die API liefert sie ans Frontend. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
+      "implementation": "Das Frontend ist Angular mit Signals und Server-Side Rendering, damit jede Seite eine eigene Adresse hat und von Suchmaschinen gefunden wird. Das Backend ist Django REST Framework mit PostgreSQL. Die Inhalte pflege ich im Django-Admin, die API liefert sie ans Frontend. Alles läuft in Docker, online auf meinem eigenen Server mit HTTPS.",
       "focus": "Der Login läuft über eine Session mit HttpOnly-Cookie und CSRF-Schutz, neue Konten werden per E-Mail bestätigt. Das Backend ist testgetrieben entstanden: erst der Test, dann der Code. Jeder Fehlerfall der API hat seinen eigenen Test. Im Frontend war mir wichtig, dass alles bis 320 Pixel Breite funktioniert und barrierefrei ist.",
       "features": {
         "authentication": "Session-Login mit E-Mail-Bestätigung",
@@ -264,7 +264,7 @@
       "type": "Bewerbungstracker",
       "summary": "Jobtrail ist der Bewerbungstracker, den ich für meine eigene Jobsuche entwickelt habe und selbst nutze. Bewerbungen, Termine, Notizen und Firmen, die mich interessieren, liegen an einem Ort. Eine Übersicht zeigt die Antwortquote, anstehende Termine und wo ich nachhaken sollte, und auf Wunsch gibt es alles als PDF. Ohne Konto kannst du die App als Gast mit Beispieldaten ausprobieren.",
       "role_fact": "Frontend und Backend, allein entwickelt",
-      "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server hinter nginx mit HTTPS.",
+      "implementation": "Das Frontend ist Angular mit Signals. Kennzahlen, Filter und Sortierung rechnet es direkt im Browser, damit sich beim Tippen alles sofort aktualisiert. Die App lässt sich als PWA installieren. Das Backend ist Django REST Framework mit PostgreSQL. Alles läuft in Docker, online auf meinem eigenen Server mit HTTPS.",
       "focus": "Jeder Gast-Login legt einen eigenen Benutzer mit Beispieldaten an, der nach drei Stunden automatisch gelöscht wird. So sieht niemand die Daten anderer, und die Datenbank läuft nicht mit Demo-Daten voll. Logins sind pro IP begrenzt, die Zahl gleichzeitiger Gäste auch. Das Backend ist testgetrieben entstanden, mit rund 500 Tests, und jede größere Entscheidung habe ich mit ihrem Grund festgehalten.",
       "features": {
         "guest_demo": "Gast-Demo mit eigenen Beispieldaten",
@@ -281,7 +281,7 @@
       "summary": "Videoflix ist eine kleine Video-Streaming-Plattform, für die ich das Backend geschrieben habe. Es kümmert sich um Registrierung, Aktivierung per E-Mail, Login und Passwort-Reset. Lädt man ein Video hoch, erstellt es automatisch ein Vorschaubild und wandelt das Video in drei Qualitätsstufen um: 480p, 720p und 1080p.",
       "role_fact": "Backend, allein entwickelt",
       "implementation": "Geschrieben in Python mit Django und Django REST Framework. Alles läuft in Docker, mit PostgreSQL als Datenbank und Redis. Nach einem Upload landen die Aufgaben über Django RQ in einer Warteschlange und werden im Hintergrund abgearbeitet. So blockiert die aufwendige Umwandlung nicht den Server: FFmpeg erstellt das Vorschaubild und wandelt das Video in HLS-Streams um. Die Videoliste wird in Redis zwischengespeichert, damit sie schneller lädt.",
-      "focus": "Die größten Brocken waren die Hintergrund-Jobs, das Streaming-Format HLS und ein sicherer Login mit JWT in HttpOnly-Cookies, inklusive Token-Refresh und Blacklist. Die Tests habe ich von Anfang an mitgeschrieben, auch mit echten FFmpeg-Konvertierungen. Online läuft das Backend auf meinem eigenen Server hinter nginx mit HTTPS.",
+      "focus": "Die größten Brocken waren die Hintergrund-Jobs, das Streaming-Format HLS und ein sicherer Login mit JWT in HttpOnly-Cookies, inklusive Token-Refresh und Blacklist. Die Tests habe ich von Anfang an mitgeschrieben, auch mit echten FFmpeg-Konvertierungen. Online läuft das Backend auf meinem eigenen Server mit HTTPS.",
       "features": {
         "authentication": "JWT in HttpOnly-Cookies",
         "streaming": "HLS-Streaming (480p/720p/1080p)",
@@ -314,7 +314,7 @@
       "team": "4 Personen",
       "duration": "5 Wochen",
       "implementation": "Mein Hauptteil war das Übersichts-Dashboard. Außerdem habe ich das Drag-and-drop für das Board umgesetzt und die rechtlichen Pflichtseiten erstellt. Als Projektleiter habe ich alle Pull Requests gegengelesen und sie gemergt oder für Änderungen zurückgegeben.",
-      "focus": "Wenn vier Leute am selben Code arbeiten, merkt man schnell, wie wichtig klare Absprachen bei Git sind. Gegen Ende habe ich mir noch mal Zeit genommen, den Code aufzuräumen, damit er einheitlich und gut lesbar ist.",
+      "focus": "Wir haben nach Scrum in Sprints gearbeitet. Wenn vier Leute am selben Code arbeiten, merkt man schnell, wie wichtig klare Absprachen bei Git sind. Gegen Ende habe ich mir noch mal Zeit genommen, den Code aufzuräumen, damit er einheitlich und gut lesbar ist.",
       "features": {
         "authentication": "Benutzerauthentifizierung",
         "updates": "Echtzeit-Updates",

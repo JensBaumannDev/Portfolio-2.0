@@ -28,8 +28,7 @@ export const TECHNOLOGY_ICONS: Readonly<Record<string, TechnologyIcon>> = {
   Docker: icon('docker'),
   FFmpeg: icon('ffmpeg'),
   Git: icon('git'),
-  'VS Code': icon('vscode'),
   Figma: icon('figma', 16, 24),
   Linux: icon('linux'),
-  Nginx: icon('nginx'),
+  Scrum: icon('scrum'),
 };

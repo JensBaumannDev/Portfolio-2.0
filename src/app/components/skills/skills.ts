@@ -1,11 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideAppWindow, lucideServer, lucideWrench } from '@ng-icons/lucide';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TECHNOLOGY_ICONS } from '../../constants/technologies.constants';
 
 @Component({
   selector: 'app-skills',
-  imports: [NgOptimizedImage, TranslatePipe],
+  imports: [NgIcon, NgOptimizedImage, TranslatePipe],
+  providers: [provideIcons({ lucideAppWindow, lucideServer, lucideWrench })],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,15 +18,18 @@ export class Skills {
   protected readonly groups = [
     {
       key: 'frontend',
-      tools: ['Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Supabase'],
+      icon: 'lucideAppWindow',
+      tools: ['Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS'],
     },
     {
       key: 'backend',
-      tools: ['Python', 'Django', 'PostgreSQL', 'SQLite', 'Redis', 'Docker'],
+      icon: 'lucideServer',
+      tools: ['Python', 'Django', 'Django REST', 'PostgreSQL', 'Supabase', 'Redis'],
     },
     {
       key: 'tools',
-      tools: ['Git', 'VS Code', 'Vite', 'Figma', 'Linux', 'Nginx'],
+      icon: 'lucideWrench',
+      tools: ['Git', 'Scrum', 'Docker', 'Linux', 'Figma'],
     },
   ] as const;
 }
