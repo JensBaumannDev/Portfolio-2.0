@@ -23,6 +23,31 @@
   }
 }
 
+.strong-labels {
+  .kicker,
+  .stack {
+    color: $color-text;
+  }
+}
+
+.greeting {
+  position: absolute;
+  bottom: calc(#{$event-foreground-height} + #{rem(4)});
+  left: 50%;
+  z-index: $z-index-photo;
+  font-size: clamp(#{rem(16)}, calc(5svh - #{rem(24)}), #{rem(28)});
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $color-white;
+  transform: translateX(-56%);
+  animation: hero-fade 0.5s $ease backwards;
+}
+
+.has-foreground .hero-photo {
+  margin-bottom: rem(8);
+}
+
 .hero-top {
   @include flex(column, nowrap, flex-start, center);
   position: relative;

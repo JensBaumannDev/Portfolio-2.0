@@ -55,6 +55,7 @@ $section-seam: fn.rem(12);
 $heading-gap: clamp(#{fn.rem(40)}, 5vw, #{fn.rem(72)});
 $page-padding-bottom: clamp(#{fn.rem(40)}, 5vw, #{fn.rem(72)});
 $nav-height: fn.rem(48);
+$event-foreground-height: clamp(#{fn.rem(64)}, 11%, #{fn.rem(104)});
 $container-width: fn.rem(1440);
 $band-inline: max(#{$gutter}, calc((100% - #{$container-width}) / 2));
 $content-width: fn.rem(1180);
