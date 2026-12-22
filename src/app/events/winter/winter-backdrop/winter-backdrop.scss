@@ -1,0 +1,27 @@
+@use 'src/styles/abstracts' as *;
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: $z-index-sky;
+  background: linear-gradient($color-winter-sky, $color-band 60%);
+}
+
+.landscape {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: $z-index-backdrop;
+  height: 60%;
+  animation: landscape-fade 0.5s $ease backwards;
+
+  img {
+    object-fit: cover;
+    object-position: center bottom;
+  }
+}
+
+@keyframes landscape-fade {
+  from {
+    opacity: 0;
+  }
+}

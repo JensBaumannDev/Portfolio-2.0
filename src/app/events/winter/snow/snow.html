@@ -1,0 +1,23 @@
+<div class="flakes" aria-hidden="true">
+  @for (flake of flakes; track flake.id) {
+    <span
+      class="flake"
+      [style.left.%]="flake.left"
+      [style.width.rem]="flake.size"
+      [style.opacity]="flake.opacity"
+      [style.animation-duration.s]="flake.duration"
+      [style.animation-delay.s]="flake.delay"
+      [style.--sway.s]="flake.sway"
+    ></span>
+  }
+</div>
+<button
+  class="toggle"
+  type="button"
+  [attr.aria-label]="
+    (paused() ? 'events.winter.snow_play' : 'events.winter.snow_pause') | translate
+  "
+  (click)="toggle()"
+>
+  <ng-icon [name]="paused() ? 'faSolidPlay' : 'faSolidPause'" aria-hidden="true" />
+</button>

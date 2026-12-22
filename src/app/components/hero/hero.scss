@@ -19,13 +19,33 @@
     inset: 0;
     z-index: $z-index-backdrop;
     background: radial-gradient(ellipse 40% 55% at 50% 75%, $color-glow-light, transparent 70%);
-    opacity: 0;
-    transition: opacity 1.4s $ease;
+    animation: hero-fade 0.5s $ease backwards;
   }
+}
 
-  &.s-photo::before {
-    opacity: 1;
+.strong-labels {
+  .kicker,
+  .stack {
+    color: $color-text;
   }
+}
+
+.greeting {
+  position: absolute;
+  bottom: calc(#{$event-foreground-height} + #{rem(4)});
+  left: 50%;
+  z-index: $z-index-photo;
+  font-size: clamp(#{rem(16)}, calc(5svh - #{rem(24)}), #{rem(28)});
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $color-white;
+  transform: translateX(-56%);
+  animation: hero-fade 0.5s $ease backwards;
+}
+
+.has-foreground .hero-photo {
+  margin-bottom: rem(8);
 }
 
 .hero-top {
@@ -43,21 +63,6 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: $color-label;
-}
-
-.welcome-big {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: $z-index-overlay;
-  font-size: clamp(#{rem(56)}, 11vw, #{rem(160)});
-  font-weight: $font-weight-bold;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 h1 {
@@ -97,6 +102,7 @@ h1 {
   flex: 1 1 0;
   min-height: 0;
   margin-top: clamp(#{rem(16)}, 3dvh, #{rem(32)});
+  animation: hero-fade 0.5s $ease backwards;
 
   img {
     object-fit: contain;
@@ -104,33 +110,10 @@ h1 {
   }
 }
 
-.kicker,
-h1,
-.sub,
-.btns,
-.hero-photo {
-  transition:
-    opacity 0.9s $ease,
-    transform 1s $ease,
-    filter 1s $ease;
-}
-
-.hero:not(.s-photo) .hero-photo {
-  opacity: 0;
-  transform: translateY(30px);
-}
-
-.hero:not(.s-name) .kicker,
-.hero:not(.s-name) h1 {
-  opacity: 0;
-  transform: translateY(14px);
-  filter: blur(8px);
-}
-
-.hero:not(.s-sub) .sub,
-.hero:not(.s-sub) .btns {
-  opacity: 0;
-  transform: translateY(10px);
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* #region RESPONSIVE */

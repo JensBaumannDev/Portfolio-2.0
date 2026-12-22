@@ -1,92 +1,25 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  afterNextRender,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NgComponentOutlet, NgOptimizedImage } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronRight } from '@ng-icons/lucide';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { MotionService } from '../../services/motion.service';
 import { SectionScrollService } from '../../services/section-scroll.service';
-
-const EASE = 'cubic-bezier(0.22, 0.8, 0.2, 1)';
-let introShown = false;
+import { activeEvents } from '../../events/events';
 
 @Component({
   selector: 'app-hero',
-  imports: [NgIcon, NgOptimizedImage, RouterLink, TranslatePipe],
+  imports: [NgComponentOutlet, NgIcon, NgOptimizedImage, RouterLink, TranslatePipe],
   providers: [provideIcons({ lucideChevronRight })],
-  host: { '(document:pointerdown)': 'skip()' },
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
-  private readonly motion = inject(MotionService);
   protected readonly sections = inject(SectionScrollService);
-  protected readonly step = signal(0);
-  private readonly big = viewChild.required<ElementRef<HTMLElement>>('big');
-  private timers: ReturnType<typeof setTimeout>[] = [];
-
-  constructor() {
-    afterNextRender(() => this.start());
-    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
-  }
-
-  protected skip(): void {
-    if (this.step() < 3) this.finish();
-  }
-
-  private start(): void {
-    if (this.motion.reduced() || introShown || window.scrollY > 10) {
-      this.finish();
-      return;
-    }
-    introShown = true;
-    void document.fonts.ready.then(() => this.play());
-  }
-
-  private play(): void {
-    if (this.step() >= 3) return;
-    const big = this.big().nativeElement;
-    big.style.filter = 'blur(16px)';
-    big.style.transform = 'translate(-50%, -50%) scale(1.04)';
-    void big.offsetWidth;
-    this.at(200, () => {
-      big.style.transition = `opacity .8s ${EASE}, filter .8s ${EASE}, transform 1.1s ${EASE}`;
-      big.style.opacity = '1';
-      big.style.filter = 'blur(0)';
-      big.style.transform = 'translate(-50%, -50%)';
-    });
-    this.at(1250, () => {
-      big.style.transition = `opacity .7s ${EASE}, filter .7s ${EASE}, transform .9s ${EASE}`;
-      big.style.opacity = '0';
-      big.style.filter = 'blur(12px)';
-      big.style.transform = 'translate(-50%, -50%) scale(0.96)';
-      this.step.set(1);
-    });
-    this.at(1700, () => this.step.set(2));
-    this.at(2150, () => this.step.set(3));
-    this.at(2200, () => this.finish());
-  }
-
-  private finish(): void {
-    this.timers.forEach(clearTimeout);
-    this.timers = [];
-    const big = this.big().nativeElement;
-    big.style.transition = 'none';
-    big.style.opacity = '0';
-    this.step.set(3);
-  }
-
-  private at(ms: number, fn: () => void): void {
-    this.timers.push(setTimeout(fn, ms));
-  }
+  private readonly events = activeEvents(new Date());
+  protected readonly backdrops = this.events.flatMap((event) => event.backdrop ?? []);
+  protected readonly foregrounds = this.events.flatMap((event) => event.foreground ?? []);
+  protected readonly greeting = this.events.find((event) => event.greeting)?.greeting;
+  protected readonly strongLabels = this.events.some((event) => event.strongLabels);
 }

@@ -127,7 +127,6 @@
   },
   "home": {
     "hero": {
-      "welcome": "Welcome",
       "kicker": "Fullstack Developer from Emden",
       "name": "I'm Jens",
       "lead": "I build fast, well-thought-out web applications.",
@@ -502,5 +501,12 @@
     "page_of": "Page {{number}} of {{total}}",
     "prev": "Previous page",
     "next": "Next page"
+  },
+  "events": {
+    "winter": {
+      "snow_pause": "Pause snow",
+      "snow_play": "Play snow",
+      "christmas": "Merry Christmas"
+    }
   }
 }

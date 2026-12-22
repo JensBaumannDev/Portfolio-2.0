@@ -1,11 +1,12 @@
 <section
   class="hero"
-  [class.s-photo]="step() >= 1"
-  [class.s-name]="step() >= 2"
-  [class.s-sub]="step() >= 3"
+  [class.strong-labels]="strongLabels"
+  [class.has-foreground]="foregrounds.length > 0"
   [attr.aria-label]="'home.hero.label' | translate"
 >
-  <p class="welcome-big" #big aria-hidden="true">{{ 'home.hero.welcome' | translate }}</p>
+  @for (backdrop of backdrops; track backdrop) {
+    <ng-container [ngComponentOutlet]="backdrop" />
+  }
   <div class="hero-top">
     <p class="kicker">{{ 'home.hero.kicker' | translate }}</p>
     <h1>{{ 'home.hero.name' | translate }}</h1>
@@ -30,4 +31,10 @@
       [alt]="'home.hero.profile_alt' | translate"
     />
   </div>
+  @if (greeting) {
+    <p class="greeting">{{ greeting | translate }}</p>
+  }
+  @for (foreground of foregrounds; track foreground) {
+    <ng-container [ngComponentOutlet]="foreground" />
+  }
 </section>
