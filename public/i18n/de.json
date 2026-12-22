@@ -505,7 +505,8 @@
   "events": {
     "winter": {
       "snow_pause": "Schnee anhalten",
-      "snow_play": "Schnee abspielen"
+      "snow_play": "Schnee abspielen",
+      "christmas": "Frohe Weihnachten"
     }
   }
 }

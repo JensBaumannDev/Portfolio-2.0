@@ -505,7 +505,8 @@
   "events": {
     "winter": {
       "snow_pause": "Pause snow",
-      "snow_play": "Play snow"
+      "snow_play": "Play snow",
+      "christmas": "Merry Christmas"
     }
   }
 }
