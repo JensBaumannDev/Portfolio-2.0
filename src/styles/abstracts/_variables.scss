@@ -11,6 +11,8 @@ $color-line: #e5e5e5;
 $color-surface: #f4f4f4;
 $color-surface-hover: #e8e8ea;
 $color-band: #e8edf4;
+$color-snow-shade: #e1e9f3;
+$color-winter-sky: #bfd2e8;
 $color-blue: #0071e3;
 $color-blue-hover: #1a84f0;
 $color-blue-active: #0062c4;
@@ -67,6 +69,7 @@ $bp-phone: 760px;
 $bp-tablet: 1000px;
 $bp-short: 820px;
 
+$z-index-sky: -2;
 $z-index-backdrop: -1;
 $z-index-photo: 1;
 $z-index-content: 2;

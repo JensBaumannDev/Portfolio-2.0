@@ -1,0 +1,75 @@
+@use 'src/styles/abstracts' as *;
+
+.flakes {
+  position: absolute;
+  inset: 0;
+  z-index: $z-index-backdrop;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  animation: snow-fall linear infinite;
+
+  &::before {
+    content: '';
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $color-white;
+    animation: snow-sway var(--sway) ease-in-out infinite alternate;
+  }
+}
+
+.toggle {
+  @include arrow-button;
+  position: absolute;
+  right: $band-inline;
+  bottom: calc(#{$event-foreground-height} + #{rem(12)});
+  z-index: $z-index-content;
+  background: $color-ink;
+  color: $color-white;
+}
+
+:host(.paused) {
+  .flake,
+  .flake::before {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translateY(-3%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-12px);
+  }
+
+  to {
+    transform: translateX(12px);
+  }
+}
+
+/* #region RESPONSIVE */
+@include phone {
+  .flake:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    display: none;
+  }
+}
+/* #endregion */

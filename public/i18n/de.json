@@ -501,5 +501,11 @@
     "page_of": "Seite {{number}} von {{total}}",
     "prev": "Vorherige Seite",
     "next": "Nächste Seite"
+  },
+  "events": {
+    "winter": {
+      "snow_pause": "Schnee anhalten",
+      "snow_play": "Schnee abspielen"
+    }
   }
 }

@@ -501,5 +501,11 @@
     "page_of": "Page {{number}} of {{total}}",
     "prev": "Previous page",
     "next": "Next page"
+  },
+  "events": {
+    "winter": {
+      "snow_pause": "Pause snow",
+      "snow_play": "Play snow"
+    }
   }
 }

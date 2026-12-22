@@ -1,0 +1,26 @@
+@use 'src/styles/abstracts' as *;
+
+.drift {
+  position: absolute;
+  bottom: rem(-1);
+  left: 0;
+  z-index: $z-index-photo;
+  width: 100%;
+  height: $event-foreground-height;
+  fill: $color-white;
+}
+
+.shade {
+  fill: $color-snow-shade;
+}
+
+/* #region RESPONSIVE */
+@include phone {
+  .drift {
+    left: 50%;
+    width: rem(900);
+    max-width: none;
+    transform: translateX(-54%);
+  }
+}
+/* #endregion */
