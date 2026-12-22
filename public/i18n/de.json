@@ -127,7 +127,6 @@
   },
   "home": {
     "hero": {
-      "welcome": "Willkommen",
       "kicker": "Fullstack Developer aus Emden",
       "name": "Ich bin Jens",
       "lead": "Ich entwickle performante, durchdachte Webanwendungen.",

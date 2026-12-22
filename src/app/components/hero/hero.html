@@ -1,11 +1,4 @@
-<section
-  class="hero"
-  [class.s-photo]="step() >= 1"
-  [class.s-name]="step() >= 2"
-  [class.s-sub]="step() >= 3"
-  [attr.aria-label]="'home.hero.label' | translate"
->
-  <p class="welcome-big" #big aria-hidden="true">{{ 'home.hero.welcome' | translate }}</p>
+<section class="hero" [attr.aria-label]="'home.hero.label' | translate">
   <div class="hero-top">
     <p class="kicker">{{ 'home.hero.kicker' | translate }}</p>
     <h1>{{ 'home.hero.name' | translate }}</h1>
