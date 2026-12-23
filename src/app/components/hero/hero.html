@@ -30,10 +30,10 @@
       sizes="(max-width: 760px) 100vw, 60vw"
       [alt]="'home.hero.profile_alt' | translate"
     />
+    @if (greeting) {
+      <p class="greeting">{{ greeting | translate }}</p>
+    }
   </div>
-  @if (greeting) {
-    <p class="greeting">{{ greeting | translate }}</p>
-  }
   @for (foreground of foregrounds; track foreground) {
     <ng-container [ngComponentOutlet]="foreground" />
   }
