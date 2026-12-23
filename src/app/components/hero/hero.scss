@@ -32,16 +32,17 @@
 
 .greeting {
   position: absolute;
-  bottom: calc(#{$event-foreground-height} + #{rem(4)});
-  left: 50%;
-  z-index: $z-index-photo;
-  font-size: clamp(#{rem(16)}, calc(5svh - #{rem(24)}), #{rem(28)});
+  bottom: calc(#{$event-foreground-height} - #{rem(4)});
+  left: calc(50% - 4.5cqh);
+  width: max-content;
+  max-width: 64cqh;
+  font-size: clamp(#{rem(16)}, 5cqh, #{rem(28)});
   font-weight: $font-weight-semibold;
   line-height: 1.2;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
   color: $color-white;
-  transform: translateX(-56%);
-  animation: hero-fade 0.5s $ease backwards;
+  transform: translateX(-50%);
 }
 
 .has-foreground .hero-photo {
@@ -97,6 +98,7 @@ h1 {
 }
 
 .hero-photo {
+  container-type: size;
   position: relative;
   z-index: $z-index-photo;
   flex: 1 1 0;
@@ -118,6 +120,10 @@ h1 {
 
 /* #region RESPONSIVE */
 @include phone {
+  .hero {
+    min-height: rem(640);
+  }
+
   .btns {
     flex-direction: column;
     width: min(#{rem(320)}, 100% - #{rem(32)});
